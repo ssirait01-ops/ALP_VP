@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">ALP</string>
+
+    <!-- Brand & umum -->
+    <string name="brand_name">ALP</string>
+    <string name="brand_tagline">KOMUNITAS GYM</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_profile_photo">Foto profil %1$s</string>
+    <string name="cd_show_password">Tampilkan password</string>
+    <string name="cd_hide_password">Sembunyikan password</string>
+    <string name="demo_note">Mode demo — data hanya tersimpan sementara di perangkat.</string>
+
+    <!-- Login -->
+    <string name="login_title">Bangun versi terkuat dari dirimu.</string>
+    <string name="login_subtitle">Masuk untuk mengelola profil dan perjalanan latihanmu.</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="placeholder_email">nama@email.com</string>
+    <string name="placeholder_password">Minimal 6 karakter</string>
+    <string name="action_login">Masuk</string>
+    <string name="login_no_account">Belum punya akun?</string>
+    <string name="action_register_link">Daftar</string>
+
+    <!-- Register -->
+    <string name="register_title">Buat akun barumu.</string>
+    <string name="register_subtitle">Mulai bangun kebiasaan latihan yang konsisten hari ini.</string>
+    <string name="label_username">Username</string>
+    <string name="placeholder_username">mis. steven_lifts</string>
+    <string name="label_confirm_password">Konfirmasi password</string>
+    <string name="placeholder_confirm_password">Ulangi password</string>
+    <string name="action_register">Daftar</string>
+    <string name="register_have_account">Sudah punya akun?</string>
+    <string name="action_login_link">Masuk</string>
+
+    <!-- Error validasi -->
+    <string name="error_email_required">Email wajib diisi.</string>
+    <string name="error_email_invalid">Format email tidak valid.</string>
+    <string name="error_password_required">Password wajib diisi.</string>
+    <string name="error_password_short">Password minimal 6 karakter.</string>
+    <string name="error_username_required">Username wajib diisi.</string>
+    <string name="error_confirm_required">Konfirmasi password wajib diisi.</string>
+    <string name="error_confirm_mismatch">Konfirmasi password tidak sama.</string>
+
+    <!-- Profil -->
+    <string name="profile_title">Profil Saya</string>
+    <string name="other_profile_title">Profil Pengguna</string>
+    <string name="profile_username_format">@%1$s</string>
+    <string name="profile_bio_empty">Belum ada bio.</string>
+    <string name="profile_gym_not_set">Gym favorit belum diisi</string>
+    <string name="profile_not_found">Profil pengguna tidak ditemukan.</string>
+    <string name="profile_posts_section">Postingan</string>
+    <plurals name="profile_posts_total">
+        <item quantity="other">%1$d postingan</item>
+    </plurals>
+    <string name="stat_posts">Postingan</string>
+    <string name="stat_followers">Pengikut</string>
+    <string name="stat_following">Mengikuti</string>
+    <string name="stat_streak">Streak</string>
+    <string name="action_edit_profile">Edit Profil</string>
+    <string name="action_logout">Keluar</string>
+    <string name="action_follow">Ikuti</string>
+    <string name="action_unfollow">Berhenti Mengikuti</string>
+    <string name="empty_posts">Belum ada postingan</string>
+    <string name="empty_posts_hint">Postingan latihanmu akan muncul di sini.</string>
+
+    <!-- Edit profil -->
+    <string name="edit_profile_title">Edit Profil</string>
+    <string name="action_change_photo">Ganti Foto</string>
+    <string name="photo_picker_soon">Pemilih foto akan tersedia di versi berikutnya.</string>
+    <string name="label_bio">Bio</string>
+    <string name="placeholder_bio">Ceritakan rutinitas atau target latihanmu…</string>
+    <string name="bio_counter_format">%1$d/%2$d</string>
+    <string name="label_goal">Tujuan latihan</string>
+    <string name="label_level">Level</string>
+    <string name="label_favorite_gym">Gym favorit</string>
+    <string name="placeholder_favorite_gym">mis. FitPlus Gym — Jakarta</string>
+    <string name="action_save">Simpan</string>
+
+    <!-- Pilihan dropdown -->
+    <string name="goal_bulking">Bulking</string>
+    <string name="goal_cutting">Cutting</string>
+    <string name="goal_maintain">Maintain</string>
+    <string name="level_beginner">Beginner</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="level_advanced">Advanced</string>
+</resources>
