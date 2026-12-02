@@ -13,6 +13,10 @@ import com.bruce.alp.ui.auth.RegisterRoute
 import com.bruce.alp.ui.profile.EditProfileRoute
 import com.bruce.alp.ui.profile.OtherUserProfileRoute
 import com.bruce.alp.ui.profile.ProfileRoute
+import com.bruce.alp.ui.schedule.ScheduleFormRoute
+import com.bruce.alp.ui.schedule.ScheduleListRoute
+import com.bruce.alp.ui.settings.ReminderSettingsRoute
+import com.bruce.alp.ui.settings.RequestNotificationPermission
 
 @Composable
 fun AppNavGraph(
@@ -64,7 +68,37 @@ fun AppNavGraph(
                 onOpenUser = { username ->
                     navController.navigate(Routes.userProfile(username))
                 },
+                onOpenSchedule = {
+                    navController.navigate(Routes.SCHEDULE)
+                },
             )
+        }
+
+        composable(Routes.SCHEDULE) {
+            RequestNotificationPermission()
+            ScheduleListRoute(
+                onBack = { navController.popBackStack() },
+                onAdd = { navController.navigate(Routes.SCHEDULE_ADD) },
+                onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                onOpenSettings = { navController.navigate(Routes.REMINDER_SETTINGS) },
+            )
+        }
+
+        composable(Routes.SCHEDULE_ADD) {
+            ScheduleFormRoute(onBack = { navController.popBackStack() })
+        }
+
+        composable(
+            route = Routes.SCHEDULE_EDIT,
+            arguments = listOf(
+                navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType },
+            ),
+        ) {
+            ScheduleFormRoute(onBack = { navController.popBackStack() })
+        }
+
+        composable(Routes.REMINDER_SETTINGS) {
+            ReminderSettingsRoute(onBack = { navController.popBackStack() })
         }
 
         composable(Routes.EDIT_PROFILE) {

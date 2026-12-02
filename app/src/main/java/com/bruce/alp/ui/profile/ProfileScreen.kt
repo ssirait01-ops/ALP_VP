@@ -44,6 +44,7 @@ import com.bruce.alp.data.repository.DummyUserRepository
 import com.bruce.alp.ui.components.PostGrid
 import com.bruce.alp.ui.components.PrimaryButton
 import com.bruce.alp.ui.components.ProfileHeader
+import com.bruce.alp.ui.components.SecondaryButton
 import com.bruce.alp.ui.theme.ALPTheme
 import kotlinx.coroutines.flow.collect
 
@@ -52,6 +53,7 @@ fun ProfileRoute(
     onEditProfile: () -> Unit,
     onLogout: () -> Unit,
     onOpenUser: (String) -> Unit,
+    onOpenSchedule: () -> Unit,
     viewModel: ProfileViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -64,6 +66,7 @@ fun ProfileRoute(
         state = state,
         onEditProfile = onEditProfile,
         onLogout = viewModel::onLogoutClicked,
+        onOpenSchedule = onOpenSchedule,
         onFollowersClick = {
             state.previewUsername?.let(onOpenUser)
         },
@@ -82,6 +85,7 @@ fun ProfileScreen(
     modifier: Modifier = Modifier,
     onFollowersClick: () -> Unit = {},
     onFollowingClick: () -> Unit = {},
+    onOpenSchedule: () -> Unit = {},
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -154,6 +158,15 @@ fun ProfileScreen(
                             leadingIcon = Icons.Filled.Edit,
                         )
                     }
+                }
+
+                item {
+                    // Sementara, sampai ada bottom navigation.
+                    SecondaryButton(
+                        text = stringResource(R.string.schedule_title),
+                        onClick = onOpenSchedule,
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                    )
                 }
 
                 item {

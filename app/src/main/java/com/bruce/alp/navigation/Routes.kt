@@ -11,5 +11,13 @@ object Routes {
 
     const val ARG_USERNAME = "username"
 
+    const val SCHEDULE = "schedule"
+    const val SCHEDULE_ADD = "schedule_add"
+    const val SCHEDULE_EDIT = "schedule_edit/{scheduleId}"
+    const val REMINDER_SETTINGS = "reminder_settings"
+    const val ARG_SCHEDULE_ID = "scheduleId"
+
+    fun scheduleEdit(id: String): String = "schedule_edit/${Uri.encode(id)}"
+
     fun userProfile(username: String): String = "user/${Uri.encode(username)}"
 }

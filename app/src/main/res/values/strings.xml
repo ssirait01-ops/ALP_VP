@@ -83,4 +83,46 @@
     <string name="level_beginner">Beginner</string>
     <string name="level_intermediate">Intermediate</string>
     <string name="level_advanced">Advanced</string>
+
+    <!-- Schedule & Reminders -->
+    <string name="schedule_title">Jadwal Latihan</string>
+    <string name="schedule_empty">Belum ada jadwal latihan.</string>
+    <string name="schedule_add">Tambah Jadwal</string>
+    <string name="schedule_edit">Edit Jadwal</string>
+    <string name="schedule_name">Nama Jadwal</string>
+    <string name="schedule_name_hint">mis. Push Day</string>
+    <string name="schedule_days">Hari Latihan</string>
+    <string name="schedule_start_time">Jam Mulai</string>
+    <string name="schedule_exercises">Daftar Latihan</string>
+    <string name="exercise_add">Tambah Latihan</string>
+    <string name="exercise_remove">Hapus</string>
+    <string name="reminder_before_label">Aktifkan Pengingat</string>
+    <string name="schedule_save">Simpan Jadwal</string>
+    <string name="schedule_delete">Hapus Jadwal</string>
+    <string name="schedule_delete_confirm">Apakah Anda yakin ingin menghapus jadwal ini?</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_ok">OK</string>
+    <string name="exercise_name">Nama Gerakan</string>
+    <string name="exercise_sets">Set</string>
+    <string name="exercise_reps">Reps</string>
+    <string name="reminder_settings_title">Pengaturan Pengingat</string>
+    <string name="reminder_channel_name">Pengingat Latihan</string>
+    <string name="reminder_before_title">Waktunya Latihan!</string>
+    <string name="reminder_before_santai">Halo! Jadwal %1$s dimulai jam %2$s nih. Yuk siap-siap ke gym!</string>
+    <string name="reminder_before_tegas">Perhatian: Sesi %1$s pukul %2$s segera dimulai. Jangan ditunda!</string>
+    <string name="reminder_before_lucu">Woy! Besi-besi udah manggilin %1$s nih jam %2$s. Jangan mager ya!</string>
+    <string name="reminder_missed_title">Bolos Latihan?</string>
+    <string name="reminder_missed_santai">Kemarin jadwal %1$s kelewatan ya? Semangat, yuk atur jadwal lagi!</string>
+    <string name="reminder_missed_tegas">Disiplin kunci sukses! Anda melewatkan sesi %1$s.</string>
+    <string name="reminder_missed_lucu">Wah, ototnya libur mulu nih gara-gara bolos %1$s. Bangkit dong!</string>
+    <string name="reminder_before_toggle">Pengingat Sebelum Latihan</string>
+    <string name="reminder_before_desc">Ingatkan beberapa saat sebelum sesi latihan dimulai.</string>
+    <string name="reminder_missed_toggle">Pengingat Latihan Terlewat</string>
+    <string name="reminder_missed_desc">Ingatkan jika Anda melewatkan jadwal latihan.</string>
+    <string name="reminder_style_title">Gaya Pesan Notifikasi</string>
+    <string name="style_santai">Santai &amp; Ramah</string>
+    <string name="style_tegas">Tegas &amp; Disiplin</string>
+    <string name="style_lucu">Lucu &amp; Semangat</string>
+    <string name="error_schedule_name">Nama jadwal wajib diisi.</string>
+    <string name="error_schedule_days">Pilih minimal satu hari.</string>
 </resources>
