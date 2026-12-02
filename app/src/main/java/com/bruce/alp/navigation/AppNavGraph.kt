@@ -1,5 +1,7 @@
 package com.bruce.alp.navigation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -10,9 +12,14 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.bruce.alp.ui.auth.LoginRoute
 import com.bruce.alp.ui.auth.RegisterRoute
+import com.bruce.alp.ui.dashboard.DashboardScreen
+import com.bruce.alp.ui.dashboard.PlaceholderScreen
+import com.bruce.alp.ui.exercise.ExerciseDetailRoute
+import com.bruce.alp.ui.exercise.ExerciseListRoute
 import com.bruce.alp.ui.profile.EditProfileRoute
 import com.bruce.alp.ui.profile.OtherUserProfileRoute
 import com.bruce.alp.ui.profile.ProfileRoute
+import com.bruce.alp.ui.workout.WorkoutSessionRoute
 import com.bruce.alp.ui.schedule.ScheduleFormRoute
 import com.bruce.alp.ui.schedule.ScheduleListRoute
 import com.bruce.alp.ui.settings.ReminderSettingsRoute
@@ -23,37 +30,108 @@ fun AppNavGraph(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
-    NavHost(
-        navController = navController,
-        startDestination = Routes.LOGIN,
+    Scaffold(
         modifier = modifier,
-    ) {
-        composable(Routes.LOGIN) {
-            LoginRoute(
-                onNavigateToRegister = {
-                    navController.navigate(Routes.REGISTER)
-                },
-                onLoginSuccess = {
-                    navController.navigate(Routes.PROFILE) {
-                        popUpTo(Routes.LOGIN) { inclusive = true }
-                    }
-                },
-            )
-        }
+        bottomBar = { AppBottomBar(navController) },
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Routes.LOGIN,
+            modifier = Modifier.padding(innerPadding),
+        ) {
+            composable(Routes.LOGIN) {
+                LoginRoute(
+                    onNavigateToRegister = {
+                        navController.navigate(Routes.REGISTER)
+                    },
+                    onLoginSuccess = {
+                        navController.navigate(Routes.HOME) {
+                            popUpTo(Routes.LOGIN) { inclusive = true }
+                        }
+                    },
+                )
+            }
 
-        composable(Routes.REGISTER) {
-            RegisterRoute(
-                onNavigateToLogin = {
-                    navController.popBackStack()
-                },
-                onRegisterSuccess = {
-                    navController.navigate(Routes.PROFILE) {
-                        popUpTo(Routes.LOGIN) { inclusive = true }
-                    }
-                },
-            )
-        }
+            composable(Routes.REGISTER) {
+                RegisterRoute(
+                    onNavigateToLogin = {
+                        navController.popBackStack()
+                    },
+                    onRegisterSuccess = {
+                        navController.navigate(Routes.HOME) {
+                            popUpTo(Routes.LOGIN) { inclusive = true }
+                        }
+                    },
+                )
+            }
 
+            // --- Tab navbar bawah ---
+            composable(Routes.HOME) {
+                DashboardScreen()
+            }
+
+            composable(Routes.SCHEDULE) {
+                PlaceholderScreen(title = "Jadwal")
+            }
+
+            composable(Routes.EXERCISES) {
+                ExerciseListRoute(
+                    onOpenExercise = { exerciseId ->
+                        navController.navigate(Routes.exerciseDetail(exerciseId))
+                    },
+                    onStartSession = {
+                        navController.navigate(Routes.WORKOUT_SESSION)
+                    },
+                )
+            }
+
+            composable(Routes.FRIENDS) {
+                PlaceholderScreen(title = "Teman")
+            }
+
+            composable(Routes.PROFILE) {
+                ProfileRoute(
+                    onEditProfile = {
+                        navController.navigate(Routes.EDIT_PROFILE)
+                    },
+                    onLogout = {
+                        navController.navigate(Routes.LOGIN) {
+                            popUpTo(navController.graph.id) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenUser = { username ->
+                        navController.navigate(Routes.userProfile(username))
+                    },
+                )
+            }
+
+            // --- Panduan gerakan dan sesi latihan ---
+            composable(
+                route = Routes.EXERCISE_DETAIL,
+                arguments = listOf(
+                    navArgument(Routes.ARG_EXERCISE_ID) { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                ExerciseDetailRoute(
+                    exerciseId = backStackEntry.arguments?.getString(Routes.ARG_EXERCISE_ID).orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            composable(Routes.WORKOUT_SESSION) {
+                WorkoutSessionRoute(
+                    onClose = { navController.popBackStack() },
+                )
+            }
+
+            // --- Profil (dari kode sebelumnya) ---
+            composable(Routes.EDIT_PROFILE) {
+                EditProfileRoute(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() },
+                )
+            }
         composable(Routes.PROFILE) {
             ProfileRoute(
                 onEditProfile = {
@@ -108,16 +186,17 @@ fun AppNavGraph(
             )
         }
 
-        composable(
-            route = Routes.USER_PROFILE,
-            arguments = listOf(
-                navArgument(Routes.ARG_USERNAME) { type = NavType.StringType },
-            ),
-        ) { backStackEntry ->
-            OtherUserProfileRoute(
-                username = backStackEntry.arguments?.getString(Routes.ARG_USERNAME).orEmpty(),
-                onBack = { navController.popBackStack() },
-            )
+            composable(
+                route = Routes.USER_PROFILE,
+                arguments = listOf(
+                    navArgument(Routes.ARG_USERNAME) { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                OtherUserProfileRoute(
+                    username = backStackEntry.arguments?.getString(Routes.ARG_USERNAME).orEmpty(),
+                    onBack = { navController.popBackStack() },
+                )
+            }
         }
     }
 }
