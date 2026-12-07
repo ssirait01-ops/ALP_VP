@@ -22,7 +22,6 @@ object Routes {
     const val ARG_USERNAME = "username"
     const val ARG_EXERCISE_ID = "exerciseId"
 
-    const val SCHEDULE = "schedule"
     const val SCHEDULE_ADD = "schedule_add"
     const val SCHEDULE_EDIT = "schedule_edit/{scheduleId}"
     const val REMINDER_SETTINGS = "reminder_settings"
