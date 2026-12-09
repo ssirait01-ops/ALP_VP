@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.bruce.alp.data.repository.ExerciseRepository
 import com.bruce.alp.data.repository.ScheduleRepository
 import com.bruce.alp.navigation.AppNavGraph
 import com.bruce.alp.reminder.ReminderNotifier
@@ -28,6 +29,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         ScheduleRepository.init(applicationContext)
+        ExerciseRepository.init(applicationContext)
         ReminderNotifier.createChannel(applicationContext)
 
         val scheduler = ReminderScheduler(applicationContext)

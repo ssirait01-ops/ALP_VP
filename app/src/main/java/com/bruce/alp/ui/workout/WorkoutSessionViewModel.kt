@@ -4,7 +4,8 @@ import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bruce.alp.data.model.Exercise
-import com.bruce.alp.data.repository.DummyExerciseRepository
+import com.bruce.alp.data.model.MuscleGroup
+import com.bruce.alp.data.repository.ExerciseRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,9 +37,8 @@ class WorkoutSessionViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(
         WorkoutSessionUiState(
-            // Sementara: 3 gerakan pertama dari data dummy, masing-masing 3 set.
-            exercises = DummyExerciseRepository.getAll()
-                .take(3)
+            // Sementara (demo): satu gerakan dada, punggung, dan kaki, masing-masing 3 set.
+            exercises = pickDemoExercises()
                 .map { SessionExercise(exercise = it, targetSets = 3) },
         ),
     )
@@ -76,4 +76,11 @@ class WorkoutSessionViewModel : ViewModel() {
     }
 
     private fun elapsedNow(): Long = (SystemClock.elapsedRealtime() - startTime) / 1_000L
+
+    private fun pickDemoExercises(): List<Exercise> {
+        val all = ExerciseRepository.getAll()
+        val picked = listOf(MuscleGroup.DADA, MuscleGroup.PUNGGUNG, MuscleGroup.KAKI)
+            .mapNotNull { muscle -> all.firstOrNull { it.muscle == muscle } }
+        return picked.ifEmpty { all.take(3) }
+    }
 }

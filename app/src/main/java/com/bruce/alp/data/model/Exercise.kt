@@ -6,6 +6,8 @@ enum class MuscleGroup(val label: String) {
     KAKI("Kaki"),
     BAHU("Bahu"),
     LENGAN("Lengan"),
+    PERUT("Perut"),
+    LAINNYA("Lainnya"),
 }
 
 enum class ExerciseLevel(val label: String) {
@@ -19,7 +21,10 @@ data class Exercise(
     val name: String,
     val muscle: MuscleGroup,
     val equipment: String,
-    val level: ExerciseLevel,
+    // Null = data tidak punya level (ExerciseDB tidak menyediakannya).
+    val level: ExerciseLevel? = null,
     val steps: List<String>,
     val imageUrl: String? = null,
+    val targetMuscles: List<String> = emptyList(),
+    val secondaryMuscles: List<String> = emptyList(),
 )
