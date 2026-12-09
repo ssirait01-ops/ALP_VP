@@ -1,8 +1,11 @@
 package com.bruce.alp.ui.settings
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -20,6 +25,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -40,13 +46,21 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bruce.alp.R
 import com.bruce.alp.data.model.MessageStyle
 import com.bruce.alp.data.model.ReminderSettings
+import com.bruce.alp.data.model.WorkoutSchedule
 import com.bruce.alp.data.repository.ScheduleRepository
+import com.bruce.alp.reminder.ReminderNotifier
+import com.bruce.alp.reminder.ReminderType
+import java.time.LocalTime
 
 class ReminderSettingsViewModel : ViewModel() {
     val settings = ScheduleRepository.settings
 
     fun updateBeforeWorkout(enabled: Boolean) {
         ScheduleRepository.updateSettings(settings.value.copy(beforeWorkoutEnabled = enabled))
+    }
+
+    fun updateStartWorkout(enabled: Boolean) {
+        ScheduleRepository.updateSettings(settings.value.copy(startWorkoutEnabled = enabled))
     }
 
     fun updateMissedWorkout(enabled: Boolean) {
@@ -64,12 +78,36 @@ fun ReminderSettingsRoute(
     viewModel: ReminderSettingsViewModel = viewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
     ReminderSettingsScreen(
         settings = settings,
         onBack = onBack,
         onBeforeWorkoutChange = viewModel::updateBeforeWorkout,
+        onStartWorkoutChange = viewModel::updateStartWorkout,
         onMissedWorkoutChange = viewModel::updateMissedWorkout,
         onMessageStyleChange = viewModel::updateMessageStyle,
+        onTestNotification = {
+            if (ReminderNotifier.canNotify(context)) {
+                val sample = WorkoutSchedule(
+                    id = "test",
+                    name = "Tes Notifikasi",
+                    days = emptySet(),
+                    time = LocalTime.now(),
+                )
+                ReminderNotifier.show(context, sample, ReminderType.AT_START, settings.messageStyle)
+            } else {
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.permission_notification_off),
+                    Toast.LENGTH_LONG,
+                ).show()
+                context.startActivity(
+                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
+                )
+            }
+        },
     )
 }
 
@@ -79,8 +117,10 @@ fun ReminderSettingsScreen(
     settings: ReminderSettings,
     onBack: () -> Unit,
     onBeforeWorkoutChange: (Boolean) -> Unit,
+    onStartWorkoutChange: (Boolean) -> Unit,
     onMissedWorkoutChange: (Boolean) -> Unit,
     onMessageStyleChange: (MessageStyle) -> Unit,
+    onTestNotification: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -98,6 +138,7 @@ fun ReminderSettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -111,6 +152,20 @@ fun ReminderSettingsScreen(
                     Text(stringResource(R.string.reminder_before_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = settings.beforeWorkoutEnabled, onCheckedChange = onBeforeWorkoutChange)
+            }
+
+            HorizontalDivider()
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.reminder_start_toggle), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.reminder_start_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = settings.startWorkoutEnabled, onCheckedChange = onStartWorkoutChange)
             }
 
             HorizontalDivider()
@@ -149,6 +204,15 @@ fun ReminderSettingsScreen(
                         style = MaterialTheme.typography.bodyLarge,
                     )
                 }
+            }
+
+            HorizontalDivider()
+
+            OutlinedButton(
+                onClick = onTestNotification,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.test_notification))
             }
         }
     }

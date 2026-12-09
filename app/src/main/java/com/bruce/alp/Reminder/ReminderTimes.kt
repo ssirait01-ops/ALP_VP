@@ -10,6 +10,9 @@ enum class ReminderType(val offset: Duration) {
     /** Berbunyi 1 jam sebelum sesi mulai. */
     BEFORE_WORKOUT(Duration.ofHours(-1)),
 
+    /** Berbunyi tepat saat sesi mulai. */
+    AT_START(Duration.ZERO),
+
     /** Dicek 3 jam setelah sesi mulai. */
     MISSED_WORKOUT(Duration.ofHours(3)),
 }

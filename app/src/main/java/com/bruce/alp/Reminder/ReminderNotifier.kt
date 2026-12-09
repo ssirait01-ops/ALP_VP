@@ -52,6 +52,15 @@ object ReminderNotifier {
                 }
             }
 
+            ReminderType.AT_START -> {
+                title = R.string.reminder_start_title
+                body = when (style) {
+                    MessageStyle.SANTAI -> R.string.reminder_start_santai
+                    MessageStyle.TEGAS -> R.string.reminder_start_tegas
+                    MessageStyle.LUCU -> R.string.reminder_start_lucu
+                }
+            }
+
             ReminderType.MISSED_WORKOUT -> {
                 title = R.string.reminder_missed_title
                 body = when (style) {
