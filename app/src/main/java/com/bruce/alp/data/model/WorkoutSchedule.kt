@@ -7,6 +7,8 @@ data class ScheduleExercise(
     val name: String,
     val sets: Int,
     val reps: Int,
+    /** ID gerakan di panduan (ExerciseRepository). Kosong = dicocokkan lewat nama. */
+    val exerciseId: String? = null,
 )
 
 data class WorkoutSchedule(

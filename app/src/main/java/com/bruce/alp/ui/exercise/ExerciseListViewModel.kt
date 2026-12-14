@@ -92,16 +92,5 @@ class ExerciseListViewModel : ViewModel() {
         query: String,
         muscle: MuscleGroup?,
         equipment: EquipmentFilter?,
-    ): List<Exercise> {
-        val keyword = query.trim()
-        return allExercises.filter { exercise ->
-            val matchesMuscle = muscle == null || exercise.muscle == muscle
-            val matchesQuery = keyword.isEmpty() ||
-                exercise.name.contains(keyword, ignoreCase = true) ||
-                exercise.equipment.contains(keyword, ignoreCase = true) ||
-                exercise.targetMuscles.any { it.contains(keyword, ignoreCase = true) }
-            val matchesEquipment = equipment == null || equipment.matches(exercise.equipment)
-            matchesMuscle && matchesQuery && matchesEquipment
-        }
-    }
+    ): List<Exercise> = filterExercises(allExercises, query, muscle, equipment)
 }

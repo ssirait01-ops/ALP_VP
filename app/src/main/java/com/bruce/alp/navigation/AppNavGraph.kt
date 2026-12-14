@@ -19,10 +19,12 @@ import com.bruce.alp.ui.exercise.ExerciseListRoute
 import com.bruce.alp.ui.profile.EditProfileRoute
 import com.bruce.alp.ui.profile.OtherUserProfileRoute
 import com.bruce.alp.ui.profile.ProfileRoute
+import com.bruce.alp.ui.schedule.ProgramRecommendationRoute
 import com.bruce.alp.ui.schedule.ScheduleFormRoute
 import com.bruce.alp.ui.schedule.ScheduleListRoute
 import com.bruce.alp.ui.settings.ReminderSettingsRoute
 import com.bruce.alp.ui.settings.RequestNotificationPermission
+import com.bruce.alp.ui.workout.ScheduleDetailRoute
 import com.bruce.alp.ui.workout.WorkoutSessionRoute
 
 @Composable
@@ -75,7 +77,9 @@ fun AppNavGraph(
                 ScheduleListRoute(
                     onBack = { navController.popBackStack() },
                     onAdd = { navController.navigate(Routes.SCHEDULE_ADD) },
-                    onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                    onRecommend = { navController.navigate(Routes.SCHEDULE_RECOMMEND) },
+                    // Ketuk jadwal membuka Detail Jadwal; tombol ubah ada di dalam detail.
+                    onEdit = { id -> navController.navigate(Routes.scheduleDetail(id)) },
                     onOpenSettings = { navController.navigate(Routes.REMINDER_SETTINGS) },
                 )
             }
@@ -116,6 +120,10 @@ fun AppNavGraph(
             }
 
             // --- Schedule forms & settings ---
+            composable(Routes.SCHEDULE_RECOMMEND) {
+                ProgramRecommendationRoute(onBack = { navController.popBackStack() })
+            }
+
             composable(Routes.SCHEDULE_ADD) {
                 ScheduleFormRoute(onBack = { navController.popBackStack() })
             }
@@ -146,7 +154,30 @@ fun AppNavGraph(
                 )
             }
 
-            composable(Routes.WORKOUT_SESSION) {
+            composable(
+                route = Routes.SCHEDULE_DETAIL,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                ScheduleDetailRoute(
+                    scheduleId = backStackEntry.arguments?.getString(Routes.ARG_SCHEDULE_ID).orEmpty(),
+                    onBack = { navController.popBackStack() },
+                    onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                    onStart = { id -> navController.navigate(Routes.workoutSession(id)) },
+                )
+            }
+
+            composable(
+                route = Routes.WORKOUT_SESSION_ROUTE,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SCHEDULE_ID) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                ),
+            ) {
                 WorkoutSessionRoute(
                     onClose = { navController.popBackStack() },
                 )

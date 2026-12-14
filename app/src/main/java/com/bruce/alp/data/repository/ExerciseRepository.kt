@@ -79,6 +79,28 @@ object ExerciseRepository {
 
     fun getById(id: String): Exercise? = _exercises.value.firstOrNull { it.id == id }
 
+    /**
+     * Mencari gerakan untuk item jadwal: pakai [exerciseId] kalau ada, kalau tidak
+     * cocokkan lewat nama (sama persis dulu, lalu semua kata nama ada di nama gerakan;
+     * kalau banyak yang cocok, ambil nama terpendek). Null = tidak ketemu.
+     */
+    fun resolve(exerciseId: String?, name: String): Exercise? {
+        val list = _exercises.value
+        if (exerciseId != null) {
+            list.firstOrNull { it.id == exerciseId }?.let { return it }
+        }
+        val query = name.trim().lowercase()
+        if (query.isEmpty()) return null
+        list.firstOrNull { it.name.equals(query, ignoreCase = true) }?.let { return it }
+        val words = query.split(Regex("\\s+"))
+        return list
+            .filter { exercise ->
+                val text = exercise.name.lowercase()
+                words.all { text.contains(it) }
+            }
+            .minByOrNull { it.name.length }
+    }
+
     private fun load() {
         _loadState.value = ExerciseLoadState.LOADING
         scope.launch {

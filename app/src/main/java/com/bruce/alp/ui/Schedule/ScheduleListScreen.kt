@@ -36,11 +36,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bruce.alp.R
 import com.bruce.alp.data.model.WorkoutSchedule
 import com.bruce.alp.ui.components.PrimaryButton
+import com.bruce.alp.ui.components.SecondaryButton
 
 @Composable
 fun ScheduleListRoute(
     onBack: () -> Unit,
     onAdd: () -> Unit,
+    onRecommend: () -> Unit,
     onEdit: (String) -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: ScheduleListViewModel = viewModel(),
@@ -51,6 +53,7 @@ fun ScheduleListRoute(
         schedules = schedules,
         onBack = onBack,
         onAdd = onAdd,
+        onRecommend = onRecommend,
         onEdit = onEdit,
         onOpenSettings = onOpenSettings,
         onActiveChange = viewModel::onActiveChange,
@@ -63,6 +66,7 @@ fun ScheduleListScreen(
     schedules: List<WorkoutSchedule>,
     onBack: () -> Unit,
     onAdd: () -> Unit,
+    onRecommend: () -> Unit,
     onEdit: (String) -> Unit,
     onOpenSettings: () -> Unit,
     onActiveChange: (String, Boolean) -> Unit,
@@ -117,6 +121,12 @@ fun ScheduleListScreen(
                     text = stringResource(R.string.schedule_add),
                     onClick = onAdd,
                     leadingIcon = Icons.Filled.Add,
+                )
+            }
+            item {
+                SecondaryButton(
+                    text = "Rekomendasi program",
+                    onClick = onRecommend,
                 )
             }
         }

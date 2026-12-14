@@ -176,9 +176,9 @@ object ScheduleRepository {
     private fun WorkoutSchedule.toJson(): JSONObject {
         val exerciseArray = JSONArray()
         exercises.forEach {
-            exerciseArray.put(
-                JSONObject().put("name", it.name).put("sets", it.sets).put("reps", it.reps),
-            )
+            val item = JSONObject().put("name", it.name).put("sets", it.sets).put("reps", it.reps)
+            it.exerciseId?.let { id -> item.put("exerciseId", id) }
+            exerciseArray.put(item)
         }
         return JSONObject()
             .put("id", id)
@@ -201,7 +201,12 @@ object ScheduleRepository {
             time = LocalTime.parse(getString("time")),
             exercises = List(exerciseArray.length()) {
                 val item = exerciseArray.getJSONObject(it)
-                ScheduleExercise(item.getString("name"), item.getInt("sets"), item.getInt("reps"))
+                ScheduleExercise(
+                    name = item.getString("name"),
+                    sets = item.getInt("sets"),
+                    reps = item.getInt("reps"),
+                    exerciseId = item.optString("exerciseId", "").takeIf { id -> id.isNotEmpty() },
+                )
             },
             isActive = getBoolean("active"),
             reminderEnabled = getBoolean("reminder"),

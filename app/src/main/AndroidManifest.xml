@@ -40,6 +40,11 @@
             android:name=".reminder.ReminderReceiver"
             android:exported="false" />
 
+        <!-- Alarm akhir waktu istirahat antar set (fitur sesi latihan). -->
+        <receiver
+            android:name=".rest.RestReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".reminder.RescheduleReceiver"
             android:exported="true">

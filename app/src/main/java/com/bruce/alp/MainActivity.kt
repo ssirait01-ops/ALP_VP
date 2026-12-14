@@ -10,6 +10,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.bruce.alp.data.repository.ExerciseRepository
 import com.bruce.alp.navigation.AppNavGraph
+import com.bruce.alp.rest.RestSessionState
 import com.bruce.alp.ui.theme.ALPTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,5 +32,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    // Dipakai receiver timer istirahat: kalau aplikasi sedang terlihat, pop up di layar sudah cukup.
+    override fun onStart() {
+        super.onStart()
+        RestSessionState.appVisible = true
+    }
+
+    override fun onStop() {
+        RestSessionState.appVisible = false
+        super.onStop()
     }
 }
