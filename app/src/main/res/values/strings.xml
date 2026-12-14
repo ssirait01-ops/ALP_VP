@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">ALP</string>
-
-    <!-- Brand & umum -->
+    <!--  Brand & umum  -->
     <string name="brand_name">ALP</string>
     <string name="brand_tagline">KOMUNITAS GYM</string>
     <string name="cd_back">Kembali</string>
@@ -9,8 +8,7 @@
     <string name="cd_show_password">Tampilkan password</string>
     <string name="cd_hide_password">Sembunyikan password</string>
     <string name="demo_note">Mode demo — data hanya tersimpan sementara di perangkat.</string>
-
-    <!-- Login -->
+    <!--  Login  -->
     <string name="login_title">Bangun versi terkuat dari dirimu.</string>
     <string name="login_subtitle">Masuk untuk mengelola profil dan perjalanan latihanmu.</string>
     <string name="label_email">Email</string>
@@ -20,8 +18,7 @@
     <string name="action_login">Masuk</string>
     <string name="login_no_account">Belum punya akun?</string>
     <string name="action_register_link">Daftar</string>
-
-    <!-- Register -->
+    <!--  Register  -->
     <string name="register_title">Buat akun barumu.</string>
     <string name="register_subtitle">Mulai bangun kebiasaan latihan yang konsisten hari ini.</string>
     <string name="label_username">Username</string>
@@ -31,8 +28,7 @@
     <string name="action_register">Daftar</string>
     <string name="register_have_account">Sudah punya akun?</string>
     <string name="action_login_link">Masuk</string>
-
-    <!-- Error validasi -->
+    <!--  Error validasi  -->
     <string name="error_email_required">Email wajib diisi.</string>
     <string name="error_email_invalid">Format email tidak valid.</string>
     <string name="error_password_required">Password wajib diisi.</string>
@@ -40,8 +36,7 @@
     <string name="error_username_required">Username wajib diisi.</string>
     <string name="error_confirm_required">Konfirmasi password wajib diisi.</string>
     <string name="error_confirm_mismatch">Konfirmasi password tidak sama.</string>
-
-    <!-- Profil -->
+    <!--  Profil  -->
     <string name="profile_title">Profil Saya</string>
     <string name="other_profile_title">Profil Pengguna</string>
     <string name="profile_username_format">@%1$s</string>
@@ -62,8 +57,7 @@
     <string name="action_unfollow">Berhenti Mengikuti</string>
     <string name="empty_posts">Belum ada postingan</string>
     <string name="empty_posts_hint">Postingan latihanmu akan muncul di sini.</string>
-
-    <!-- Edit profil -->
+    <!--  Edit profil  -->
     <string name="edit_profile_title">Edit Profil</string>
     <string name="action_change_photo">Ganti Foto</string>
     <string name="photo_picker_soon">Pemilih foto akan tersedia di versi berikutnya.</string>
@@ -75,16 +69,14 @@
     <string name="label_favorite_gym">Gym favorit</string>
     <string name="placeholder_favorite_gym">mis. FitPlus Gym — Jakarta</string>
     <string name="action_save">Simpan</string>
-
-    <!-- Pilihan dropdown -->
+    <!--  Pilihan dropdown  -->
     <string name="goal_bulking">Bulking</string>
     <string name="goal_cutting">Cutting</string>
     <string name="goal_maintain">Maintain</string>
     <string name="level_beginner">Beginner</string>
     <string name="level_intermediate">Intermediate</string>
     <string name="level_advanced">Advanced</string>
-
-    <!-- Schedule & Reminders -->
+    <!--  Schedule & Reminders  -->
     <string name="schedule_title">Jadwal Latihan</string>
     <string name="schedule_empty">Belum ada jadwal latihan.</string>
     <string name="schedule_add">Tambah Jadwal</string>
@@ -107,13 +99,13 @@
     <string name="exercise_reps">Reps</string>
     <string name="reminder_settings_title">Pengaturan Pengingat</string>
     <string name="reminder_channel_name">Pengingat Latihan</string>
-    <string name="reminder_before_title">Waktunya Latihan!</string>
-    <string name="reminder_before_santai">Halo! Jadwal %1$s dimulai jam %2$s nih. Yuk siap-siap ke gym!</string>
-    <string name="reminder_before_tegas">Perhatian: Sesi %1$s pukul %2$s segera dimulai. Jangan ditunda!</string>
-    <string name="reminder_before_lucu">Woy! Besi-besi udah manggilin %1$s nih jam %2$s. Jangan mager ya!</string>
+    <string name="reminder_before_title">1 Jam Lagi Latihan</string>
+    <string name="reminder_before_santai">Halo! Jadwal %1$s mulai 1 jam lagi (jam %2$s). Yuk siap-siap ke gym!</string>
+    <string name="reminder_before_tegas">Perhatian: Sesi %1$s mulai 1 jam lagi (pukul %2$s). Siapkan dirimu, jangan ditunda!</string>
+    <string name="reminder_before_lucu">Woy! 1 jam lagi besi-besi manggilin %1$s (jam %2$s). Jangan mager ya!</string>
     <string name="reminder_missed_title">Bolos Latihan?</string>
-    <string name="reminder_missed_santai">Kemarin jadwal %1$s kelewatan ya? Semangat, yuk atur jadwal lagi!</string>
-    <string name="reminder_missed_tegas">Disiplin kunci sukses! Anda melewatkan sesi %1$s.</string>
+    <string name="reminder_missed_santai">Jadwal %1$s jam %2$s tadi kelewatan ya? Semangat, besok dikejar!</string>
+    <string name="reminder_missed_tegas">Disiplin kunci sukses! Kamu melewatkan sesi %1$s jam %2$s.</string>
     <string name="reminder_missed_lucu">Wah, ototnya libur mulu nih gara-gara bolos %1$s. Bangkit dong!</string>
     <string name="reminder_before_toggle">Pengingat Sebelum Latihan</string>
     <string name="reminder_before_desc">Ingatkan beberapa saat sebelum sesi latihan dimulai.</string>
@@ -125,4 +117,13 @@
     <string name="style_lucu">Lucu &amp; Semangat</string>
     <string name="error_schedule_name">Nama jadwal wajib diisi.</string>
     <string name="error_schedule_days">Pilih minimal satu hari.</string>
+    <!--  Pengingat tepat waktu & uji notifikasi  -->
+    <string name="reminder_start_toggle">Pengingat Tepat Waktu</string>
+    <string name="reminder_start_desc">Bunyikan notifikasi tepat saat jam latihan tiba.</string>
+    <string name="reminder_start_title">Waktunya Latihan!</string>
+    <string name="reminder_start_santai">Jadwal %1$s dimulai sekarang (jam %2$s). Yuk mulai!</string>
+    <string name="reminder_start_tegas">Sesi %1$s pukul %2$s dimulai sekarang. Tidak ada alasan, mulai!</string>
+    <string name="reminder_start_lucu">Jam %2$s sudah tiba! %1$s nungguin kamu nih. Gas!</string>
+    <string name="test_notification">Tes notifikasi sekarang</string>
+    <string name="permission_notification_off">Notifikasi belum diizinkan. Aktifkan dulu di pengaturan.</string>
 </resources>

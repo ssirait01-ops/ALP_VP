@@ -29,6 +29,7 @@ enum class MessageStyle {
 
 data class ReminderSettings(
     val beforeWorkoutEnabled: Boolean = true,
+    val startWorkoutEnabled: Boolean = true,
     val missedWorkoutEnabled: Boolean = true,
     val messageStyle: MessageStyle = MessageStyle.SANTAI,
 )

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.bruce.alp.data.model.Exercise
 import com.bruce.alp.data.model.MuscleGroup
 import com.bruce.alp.data.repository.ExerciseRepository
+import com.bruce.alp.data.repository.ScheduleRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -72,6 +73,8 @@ class WorkoutSessionViewModel : ViewModel() {
     }
 
     fun finishSession() {
+        // Dicatat supaya pengingat "bolos" tidak berbunyi untuk latihan yang sudah dilakukan.
+        if (!_uiState.value.isFinished) ScheduleRepository.markWorkoutCompleted()
         _uiState.update { it.copy(elapsedSeconds = elapsedNow(), isFinished = true) }
     }
 

@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.Intent
 import com.bruce.alp.data.repository.ScheduleRepository
 import java.time.DayOfWeek
-import java.time.Instant
-import java.time.ZoneId
 
 /** Dipanggil AlarmManager saat waktunya pengingat. */
 class ReminderReceiver : BroadcastReceiver() {
@@ -16,6 +14,8 @@ class ReminderReceiver : BroadcastReceiver() {
         val day = intent.getStringExtra(EXTRA_DAY)?.let(DayOfWeek::valueOf) ?: return
         val type = intent.getStringExtra(EXTRA_TYPE)?.let(ReminderType::valueOf) ?: return
         val sessionStart = intent.getLongExtra(EXTRA_SESSION_START, 0L)
+
+        // Repository sudah dimuat dari penyimpanan oleh AlpApp.onCreate.
         val schedule = ScheduleRepository.findSchedule(id) ?: return
         if (!schedule.isActive) return
 
@@ -27,17 +27,17 @@ class ReminderReceiver : BroadcastReceiver() {
                         schedule.reminderEnabled &&
                         now < sessionStart
 
-            ReminderType.MISSED_WORKOUT -> {
-                val startOfDay = Instant.ofEpochMilli(sessionStart)
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate()
-                    .atStartOfDay(ZoneId.systemDefault())
-                    .toInstant()
-                    .toEpochMilli()
+            // Alarm yang terlambat lebih dari 30 menit (HP mati, dsb.) dibuang.
+            ReminderType.AT_START ->
+                settings.startWorkoutEnabled &&
+                        schedule.reminderEnabled &&
+                        now - sessionStart <= STALE_LIMIT_MS
+
+            // Dianggap hadir jika ada sesi selesai sejak 1 jam sebelum jam mulai.
+            ReminderType.MISSED_WORKOUT ->
                 settings.missedWorkoutEnabled &&
                         sessionStart >= schedule.updatedAtMillis &&
-                        !ScheduleRepository.hasCompletionBetween(startOfDay, now)
-            }
+                        !ScheduleRepository.hasCompletionBetween(sessionStart - ONE_HOUR_MS, now)
         }
         if (shouldNotify) {
             ReminderNotifier.show(context, schedule, type, settings.messageStyle)
@@ -52,5 +52,8 @@ class ReminderReceiver : BroadcastReceiver() {
         const val EXTRA_DAY = "day"
         const val EXTRA_TYPE = "type"
         const val EXTRA_SESSION_START = "session_start"
+
+        private const val ONE_HOUR_MS = 60L * 60L * 1000L
+        private const val STALE_LIMIT_MS = 30L * 60L * 1000L
     }
 }
