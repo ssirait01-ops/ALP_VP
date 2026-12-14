@@ -1,5 +1,6 @@
 package com.bruce.alp.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -12,13 +13,16 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.bruce.alp.ui.auth.LoginRoute
 import com.bruce.alp.ui.auth.RegisterRoute
-import com.bruce.alp.ui.dashboard.DashboardScreen
+import com.bruce.alp.ui.calendar.CalendarRoute
+import com.bruce.alp.ui.dashboard.DashboardRoute
 import com.bruce.alp.ui.dashboard.PlaceholderScreen
 import com.bruce.alp.ui.exercise.ExerciseDetailRoute
 import com.bruce.alp.ui.exercise.ExerciseListRoute
+import com.bruce.alp.ui.points.PointsStreakRoute
 import com.bruce.alp.ui.profile.EditProfileRoute
 import com.bruce.alp.ui.profile.OtherUserProfileRoute
 import com.bruce.alp.ui.profile.ProfileRoute
+import com.bruce.alp.ui.progress.ProgressRoute
 import com.bruce.alp.ui.schedule.ScheduleFormRoute
 import com.bruce.alp.ui.schedule.ScheduleListRoute
 import com.bruce.alp.ui.settings.ReminderSettingsRoute
@@ -33,6 +37,9 @@ fun AppNavGraph(
     Scaffold(
         modifier = modifier,
         bottomBar = { AppBottomBar(navController) },
+        // Tiap layar sudah menangani status bar lewat TopAppBar / statusBarsPadding.
+        // Jangan menambah inset yang sama di NavHost agar konten tidak turun dua kali.
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
         NavHost(
             navController = navController,
@@ -67,7 +74,11 @@ fun AppNavGraph(
 
             // --- Tab navbar bawah ---
             composable(Routes.HOME) {
-                DashboardScreen()
+                DashboardRoute(
+                    onOpenProgress = { navController.navigate(Routes.PROGRESS) },
+                    onOpenCalendar = { navController.navigate(Routes.CALENDAR) },
+                    onOpenPoints = { navController.navigate(Routes.POINTS_STREAK) },
+                )
             }
 
             composable(Routes.SCHEDULE) {
@@ -112,7 +123,23 @@ fun AppNavGraph(
                     onOpenSchedule = {
                         navController.navigate(Routes.SCHEDULE)
                     },
+                    onOpenStreak = {
+                        navController.navigate(Routes.POINTS_STREAK)
+                    },
                 )
+            }
+
+            // --- Progres, Kalender, Poin & Streak ---
+            composable(Routes.PROGRESS) {
+                ProgressRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.CALENDAR) {
+                CalendarRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.POINTS_STREAK) {
+                PointsStreakRoute(onBack = { navController.popBackStack() })
             }
 
             // --- Schedule forms & settings ---

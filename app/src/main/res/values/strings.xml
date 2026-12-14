@@ -43,6 +43,7 @@
 
     <!-- Profil -->
     <string name="profile_title">Profil Saya</string>
+    <string name="profile_subtitle">Kelola profil dan perjalanan latihanmu.</string>
     <string name="other_profile_title">Profil Pengguna</string>
     <string name="profile_username_format">@%1$s</string>
     <string name="profile_bio_empty">Belum ada bio.</string>
@@ -56,6 +57,7 @@
     <string name="stat_followers">Pengikut</string>
     <string name="stat_following">Mengikuti</string>
     <string name="stat_streak">Streak</string>
+    <string name="profile_open_streak">Cek Streak</string>
     <string name="action_edit_profile">Edit Profil</string>
     <string name="action_logout">Keluar</string>
     <string name="action_follow">Ikuti</string>
@@ -86,8 +88,12 @@
 
     <!-- Schedule & Reminders -->
     <string name="schedule_title">Jadwal Latihan</string>
-    <string name="schedule_empty">Belum ada jadwal latihan.</string>
+    <string name="schedule_subtitle">Atur jadwal latihan dan pengingatmu.</string>
+    <string name="schedule_empty">Belum ada jadwal latihan</string>
+    <string name="schedule_empty_hint">Tambahkan jadwal pertamamu supaya streak dan pengingat tetap berjalan.</string>
     <string name="schedule_add">Tambah Jadwal</string>
+    <string name="schedule_days_empty">Hari belum dipilih</string>
+    <string name="schedule_inactive">Nonaktif</string>
     <string name="schedule_edit">Edit Jadwal</string>
     <string name="schedule_name">Nama Jadwal</string>
     <string name="schedule_name_hint">mis. Push Day</string>
@@ -125,4 +131,142 @@
     <string name="style_lucu">Lucu &amp; Semangat</string>
     <string name="error_schedule_name">Nama jadwal wajib diisi.</string>
     <string name="error_schedule_days">Pilih minimal satu hari.</string>
+    <string name="error_schedule_time">Jam mulai tidak valid. Gunakan format 24 jam, mis. 18:00.</string>
+
+    <!-- Format tanggal -->
+    <string name="date_label_format">%1$d %2$s %3$d</string>
+    <string name="date_short_format">%1$d/%2$d</string>
+    <string-array name="calendar_month_names">
+        <item>Januari</item>
+        <item>Februari</item>
+        <item>Maret</item>
+        <item>April</item>
+        <item>Mei</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>Agustus</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>Desember</item>
+    </string-array>
+    <string-array name="calendar_day_names">
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+        <item>Min</item>
+    </string-array>
+
+    <!-- Beranda -->
+    <string name="home_title">Beranda</string>
+    <string name="home_greeting">Halo, %1$s</string>
+    <string name="home_subtitle">Pantau progres, jadwal, dan konsistensimu di satu tempat.</string>
+    <string name="home_progress_title">Progres</string>
+    <string name="home_progress_summary">%1$d sesi selesai</string>
+    <string name="home_progress_caption">Lihat grafik dan riwayat latihan</string>
+    <string name="home_calendar_title">Kalender</string>
+    <string name="home_calendar_summary">%1$d sesi bulan ini</string>
+    <string name="home_calendar_caption">Cek jadwal dan hari bolos</string>
+    <string name="home_points_title">Poin &amp; Streak</string>
+    <string name="home_points_summary">Streak %1$d hari · %2$s poin</string>
+    <string name="home_points_caption">Jaga api dan naik level</string>
+    <string name="home_menu_title">Jelajahi</string>
+    <string name="home_stat_sessions">Sesi</string>
+    <string name="home_stat_streak">Streak</string>
+    <string name="home_stat_points">Poin</string>
+    <string name="cd_open_feature">Buka %1$s</string>
+
+    <!-- Progres -->
+    <string name="progress_title">Progres</string>
+    <string name="progress_range_4">4 minggu</string>
+    <string name="progress_range_8">8 minggu</string>
+    <string name="progress_range_12">12 minggu</string>
+    <string name="progress_summary_sessions">Total Sesi</string>
+    <string name="progress_summary_hours">Total Jam</string>
+    <string name="progress_summary_volume">Total Volume</string>
+    <string name="progress_summary_average">Rata-rata/Minggu</string>
+    <string name="progress_value_hours">%1$s jam</string>
+    <string name="progress_value_volume">%1$s kg</string>
+    <string name="progress_value_sessions">%1$s sesi</string>
+    <string name="progress_chart_sessions_title">Sesi per Minggu</string>
+    <string name="progress_chart_sessions_subtitle">%1$d minggu terakhir</string>
+    <string name="progress_chart_volume_title">Volume Latihan</string>
+    <string name="progress_chart_volume_subtitle">Total beban angkat per minggu</string>
+    <string name="progress_chart_peak">Puncak %1$s kg</string>
+    <string name="progress_history_title">Riwayat Latihan Terbaru</string>
+    <string name="progress_history_count">%1$d sesi</string>
+    <string name="progress_history_empty_title">Belum ada riwayat latihan</string>
+    <string name="progress_history_empty_message">Selesaikan sesi pertamamu untuk melihat progres di sini.</string>
+    <string name="progress_session_duration">%1$d menit</string>
+    <string name="progress_points_earned">+%1$d poin</string>
+    <string name="progress_volume_short">%1$s kg</string>
+
+    <!-- Kalender -->
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_prev_month">Bulan sebelumnya</string>
+    <string name="calendar_next_month">Bulan berikutnya</string>
+    <string name="calendar_month_year">%1$s %2$d</string>
+    <string name="calendar_summary_completed">Selesai</string>
+    <string name="calendar_summary_missed">Terlewat</string>
+    <string name="calendar_summary_compliance">Kepatuhan</string>
+    <string name="calendar_summary_sessions_value">%1$d sesi</string>
+    <string name="calendar_summary_percent">%1$d%%</string>
+    <string name="calendar_legend_title">Legenda</string>
+    <string name="calendar_legend_completed">Selesai</string>
+    <string name="calendar_legend_scheduled">Terjadwal</string>
+    <string name="calendar_legend_missed">Terlewat</string>
+    <string name="calendar_legend_rest">Istirahat</string>
+    <string name="calendar_today">Hari ini</string>
+    <string name="calendar_detail_sessions">Sesi pada hari ini</string>
+    <string name="calendar_detail_rest_title">Hari istirahat</string>
+    <string name="calendar_detail_rest_message">Tidak ada sesi terjadwal. Manfaatkan waktu untuk pemulihan.</string>
+    <string name="calendar_status_completed">Selesai</string>
+    <string name="calendar_status_scheduled">Terjadwal</string>
+    <string name="calendar_status_missed">Terlewat</string>
+    <string name="calendar_session_duration">%1$d menit</string>
+
+    <!-- Poin & Streak -->
+    <string name="points_title">Poin &amp; Streak</string>
+    <string name="points_streak_label">Streak saat ini</string>
+    <string name="points_streak_days">%1$d hari</string>
+    <string name="points_streak_unit">hari</string>
+    <string name="points_streak_hint">Jaga api tetap menyala!</string>
+    <string name="points_longest_streak">Streak terpanjang</string>
+    <string name="points_longest_streak_value">%1$d hari</string>
+    <string name="points_week_completed">Selesai</string>
+    <string name="points_week_missed">Terlewat</string>
+    <string name="points_week_rest">Istirahat</string>
+    <string name="points_week_pending">Hari ini</string>
+    <string name="points_week_scheduled">Terjadwal</string>
+    <string name="points_total_label">Total Poin</string>
+    <string name="points_level_badge">Level %1$s</string>
+    <string name="points_level_next">Menuju %1$s</string>
+    <string name="points_level_max">Level tertinggi tercapai</string>
+    <string name="points_level_progress">%1$d / %2$d poin</string>
+    <string name="points_level_pemula">Pemula</string>
+    <string name="points_level_konsisten">Konsisten</string>
+    <string name="points_level_atlet">Atlet</string>
+    <string name="points_level_legenda">Legenda</string>
+    <string name="points_how_title">Cara Mendapat Poin</string>
+    <string name="points_how_workout">Selesaikan sesi sesuai jadwal</string>
+    <string name="points_how_streak">Bonus streak 7 hari</string>
+    <string name="points_how_milestone">Capai milestone 30 hari</string>
+    <string name="points_how_extra">Latihan tambahan di luar jadwal</string>
+    <string name="points_plus_format">+%1$d</string>
+    <string name="points_history_title">Riwayat Poin</string>
+    <string name="points_history_empty">Belum ada riwayat poin.</string>
+    <string name="points_reason_workout">Sesi sesuai jadwal</string>
+    <string name="points_reason_streak7">Bonus streak 7 hari</string>
+    <string name="points_reason_milestone30">Bonus milestone 30 hari</string>
+    <string name="points_reason_extra">Latihan tambahan</string>
+    <string name="points_milestones_title">Milestone Streak</string>
+    <string name="points_milestone_value">%1$d hari</string>
+    <string name="points_milestone_unlocked">Terbuka</string>
+    <string name="points_milestone_locked">Terkunci</string>
+    <string name="points_milestone_locked_hint">Capai streak %1$d hari</string>
+    <string name="points_milestone_unlocked_hint">Sudah kamu capai</string>
+    <string name="points_cd_fire">Ikon api streak</string>
 </resources>

@@ -27,6 +27,11 @@ object Routes {
     const val REMINDER_SETTINGS = "reminder_settings"
     const val ARG_SCHEDULE_ID = "scheduleId"
 
+    // Fitur progres, kalender, poin & streak
+    const val PROGRESS = "progress"
+    const val CALENDAR = "calendar"
+    const val POINTS_STREAK = "points_streak"
+
     fun scheduleEdit(id: String): String = "schedule_edit/${Uri.encode(id)}"
 
     fun userProfile(username: String): String = "user/${Uri.encode(username)}"
