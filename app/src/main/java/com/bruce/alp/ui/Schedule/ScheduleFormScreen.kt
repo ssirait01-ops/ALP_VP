@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -36,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bruce.alp.R
@@ -111,10 +115,47 @@ fun ScheduleFormRoute(
                 Text(stringResource(it), color = MaterialTheme.colorScheme.error)
             }
 
-            SecondaryButton(
-                text = stringResource(R.string.schedule_start_time, state.time.toDisplay()),
-                onClick = { showTimePicker = true },
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.schedule_start_time),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                OutlinedTextField(
+                    value = state.timeText,
+                    onValueChange = viewModel::onTimeTextChange,
+                    singleLine = true,
+                    isError = state.timeError != null,
+                    placeholder = { Text("18:00") },
+                    textStyle = MaterialTheme.typography.titleMedium.copy(
+                        textAlign = TextAlign.Center,
+                    ),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Done,
+                    ),
+                    trailingIcon = {
+                        IconButton(onClick = { showTimePicker = true }) {
+                            Icon(
+                                Icons.Filled.Schedule,
+                                contentDescription = stringResource(R.string.schedule_start_time),
+                            )
+                        }
+                    },
+                    modifier = Modifier.width(148.dp),
+                )
+            }
+            state.timeError?.let {
+                Text(
+                    text = stringResource(it),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -169,7 +210,7 @@ fun ScheduleFormRoute(
             initial = state.time,
             onDismiss = { showTimePicker = false },
             onConfirm = {
-                viewModel.onTimeChange(it)
+                viewModel.onTimePicked(it)
                 showTimePicker = false
             },
         )

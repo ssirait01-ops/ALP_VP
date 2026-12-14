@@ -42,6 +42,7 @@ fun ProfileHeader(
     modifier: Modifier = Modifier,
     onFollowersClick: (() -> Unit)? = null,
     onFollowingClick: (() -> Unit)? = null,
+    onStreakClick: (() -> Unit)? = null,
     actions: @Composable ColumnScope.() -> Unit = {},
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -54,12 +55,12 @@ fun ProfileHeader(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(180.dp),
+                .height(168.dp),
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(132.dp)
+                    .height(120.dp)
                     .background(
                         Brush.linearGradient(
                             listOf(colorScheme.primary, colorScheme.secondary),
@@ -179,6 +180,7 @@ fun ProfileHeader(
                         value = formatCount(user.currentStreak),
                         label = stringResource(R.string.stat_streak),
                         modifier = Modifier.weight(1f),
+                        onClick = onStreakClick,
                     )
                 }
             }
