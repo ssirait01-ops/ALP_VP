@@ -6,11 +6,16 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.bruce.alp.data.model.UserProfile
+import com.bruce.alp.data.remote.ApiClient
+import com.bruce.alp.data.remote.TokenStore
+import com.bruce.alp.data.repository.AuthRepository
+import com.bruce.alp.data.repository.FriendsRepository
 import com.bruce.alp.data.repository.DummyUserRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class OtherUserProfileUiState(
     val user: UserProfile? = null,
@@ -30,8 +35,31 @@ class OtherUserProfileViewModel(
             ),
         )
 
+    init {
+        refresh()
+    }
+
+    /** Ambil profil terbaru (jumlah pengikut, streak, status follow) dari server. */
+    private fun refresh() {
+        if (TokenStore.get() == null) return
+        viewModelScope.launch {
+            runCatching {
+                ApiClient.request("GET", "users/${java.net.URLEncoder.encode(username, "UTF-8")}")
+                    ?.optJSONObject("user")
+                    ?.let { DummyUserRepository.upsertUser(AuthRepository.parseUser(it)) }
+            }
+        }
+    }
+
     fun onToggleFollow() {
-        DummyUserRepository.toggleFollow(username)
+        if (TokenStore.get() == null) {
+            DummyUserRepository.toggleFollow(username)
+            return
+        }
+        val follow = DummyUserRepository.findUser(username)?.isFollowing != true
+        viewModelScope.launch {
+            runCatching { FriendsRepository.setFollowing(username, follow) }
+        }
     }
 
     companion object {

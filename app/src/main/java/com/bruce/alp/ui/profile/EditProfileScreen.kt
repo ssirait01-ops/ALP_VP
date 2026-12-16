@@ -69,6 +69,9 @@ fun EditProfileRoute(
                 EditProfileEvent.PhotoPickerUnavailable -> {
                     snackbarHostState.showSnackbar(photoPickerMessage)
                 }
+                is EditProfileEvent.Error -> {
+                    snackbarHostState.showSnackbar(event.message)
+                }
             }
         }
     }

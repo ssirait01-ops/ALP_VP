@@ -1,6 +1,7 @@
 package com.bruce.alp
 
 import android.app.Application
+import com.bruce.alp.data.remote.TokenStore
 import com.bruce.alp.data.repository.ScheduleRepository
 import com.bruce.alp.reminder.ReminderNotifier
 import com.bruce.alp.reminder.ReminderScheduler
@@ -22,6 +23,7 @@ class AlpApp : Application() {
     override fun onCreate() {
         super.onCreate()
         ScheduleRepository.init(this)
+        TokenStore.init(this)
         ReminderNotifier.createChannel(this)
 
         // Setiap jadwal atau pengaturan berubah, semua alarm dipasang ulang.

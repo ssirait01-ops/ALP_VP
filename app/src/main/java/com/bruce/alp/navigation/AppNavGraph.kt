@@ -12,17 +12,22 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.bruce.alp.ui.auth.LoginRoute
 import com.bruce.alp.ui.auth.RegisterRoute
-import com.bruce.alp.ui.dashboard.DashboardScreen
-import com.bruce.alp.ui.dashboard.PlaceholderScreen
+import com.bruce.alp.ui.calendar.CalendarRoute
+import com.bruce.alp.ui.dashboard.DashboardRoute
+import com.bruce.alp.ui.friends.FriendsRoute
 import com.bruce.alp.ui.exercise.ExerciseDetailRoute
 import com.bruce.alp.ui.exercise.ExerciseListRoute
+import com.bruce.alp.ui.points.PointsStreakRoute
 import com.bruce.alp.ui.profile.EditProfileRoute
 import com.bruce.alp.ui.profile.OtherUserProfileRoute
 import com.bruce.alp.ui.profile.ProfileRoute
+import com.bruce.alp.ui.progress.ProgressRoute
+import com.bruce.alp.ui.schedule.ProgramRecommendationRoute
 import com.bruce.alp.ui.schedule.ScheduleFormRoute
 import com.bruce.alp.ui.schedule.ScheduleListRoute
 import com.bruce.alp.ui.settings.ReminderSettingsRoute
 import com.bruce.alp.ui.settings.RequestNotificationPermission
+import com.bruce.alp.ui.workout.ScheduleDetailRoute
 import com.bruce.alp.ui.workout.WorkoutSessionRoute
 
 @Composable
@@ -67,7 +72,11 @@ fun AppNavGraph(
 
             // --- Tab navbar bawah ---
             composable(Routes.HOME) {
-                DashboardScreen()
+                DashboardRoute(
+                    onOpenProgress = { navController.navigate(Routes.PROGRESS) },
+                    onOpenCalendar = { navController.navigate(Routes.CALENDAR) },
+                    onOpenPoints = { navController.navigate(Routes.POINTS_STREAK) },
+                )
             }
 
             composable(Routes.SCHEDULE) {
@@ -75,7 +84,8 @@ fun AppNavGraph(
                 ScheduleListRoute(
                     onBack = { navController.popBackStack() },
                     onAdd = { navController.navigate(Routes.SCHEDULE_ADD) },
-                    onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                    onRecommend = { navController.navigate(Routes.SCHEDULE_RECOMMEND) },
+                    onEdit = { id -> navController.navigate(Routes.scheduleDetail(id)) },
                     onOpenSettings = { navController.navigate(Routes.REMINDER_SETTINGS) },
                 )
             }
@@ -92,7 +102,9 @@ fun AppNavGraph(
             }
 
             composable(Routes.FRIENDS) {
-                PlaceholderScreen(title = "Teman")
+                FriendsRoute(
+                    onOpenUser = { navController.navigate(Routes.userProfile(it)) },
+                )
             }
 
             composable(Routes.PROFILE) {
@@ -112,12 +124,32 @@ fun AppNavGraph(
                     onOpenSchedule = {
                         navController.navigate(Routes.SCHEDULE)
                     },
+                    onOpenStreak = {
+                        navController.navigate(Routes.POINTS_STREAK)
+                    },
                 )
+            }
+
+            // --- Progres, kalender, poin & streak ---
+            composable(Routes.PROGRESS) {
+                ProgressRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.CALENDAR) {
+                CalendarRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.POINTS_STREAK) {
+                PointsStreakRoute(onBack = { navController.popBackStack() })
             }
 
             // --- Schedule forms & settings ---
             composable(Routes.SCHEDULE_ADD) {
                 ScheduleFormRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.SCHEDULE_RECOMMEND) {
+                ProgramRecommendationRoute(onBack = { navController.popBackStack() })
             }
 
             composable(
@@ -127,6 +159,21 @@ fun AppNavGraph(
                 ),
             ) {
                 ScheduleFormRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(
+                route = Routes.SCHEDULE_DETAIL,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                val scheduleId = backStackEntry.arguments?.getString(Routes.ARG_SCHEDULE_ID).orEmpty()
+                ScheduleDetailRoute(
+                    scheduleId = scheduleId,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                    onStart = { id -> navController.navigate(Routes.workoutSession(id)) },
+                )
             }
 
             composable(Routes.REMINDER_SETTINGS) {
@@ -146,7 +193,16 @@ fun AppNavGraph(
                 )
             }
 
-            composable(Routes.WORKOUT_SESSION) {
+            composable(
+                route = Routes.WORKOUT_SESSION_ROUTE,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SCHEDULE_ID) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                ),
+            ) {
                 WorkoutSessionRoute(
                     onClose = { navController.popBackStack() },
                 )

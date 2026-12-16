@@ -6,6 +6,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.bruce.alp.data.model.Exercise
 import com.bruce.alp.data.model.MuscleGroup
+import com.bruce.alp.data.remote.RemoteSync
 import com.bruce.alp.data.repository.ActiveSessionStore
 import com.bruce.alp.data.repository.ExerciseRepository
 import com.bruce.alp.data.repository.RestSettings
@@ -162,6 +163,15 @@ class WorkoutSessionViewModel(
         if (_uiState.value.isFinished) return
         // Dicatat supaya pengingat "bolos" tidak berbunyi untuk latihan yang sudah dilakukan.
         ScheduleRepository.markWorkoutCompleted()
+        // Kirim ke backend: server menghitung poin & streak, lalu Progres/Kalender/Poin ikut diperbarui.
+        val finished = _uiState.value
+        RemoteSync.submitWorkout(
+            scheduleId = scheduleId?.takeIf { schedule != null },
+            name = schedule?.name ?: "Sesi Latihan",
+            elapsedSeconds = (System.currentTimeMillis() - startMillis) / 1_000L,
+            completedSets = finished.completedSets,
+            totalSets = finished.totalSets,
+        )
         RestAlarm.cancel(app)
         RestNotifier.cancel(app)
         restEndMillis = 0L

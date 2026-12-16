@@ -7,6 +7,7 @@ import com.bruce.alp.data.model.MessageStyle
 import com.bruce.alp.data.model.ReminderSettings
 import com.bruce.alp.data.model.ScheduleExercise
 import com.bruce.alp.data.model.WorkoutSchedule
+import com.bruce.alp.data.remote.RemoteSync
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -109,6 +110,15 @@ object ScheduleRepository {
     fun findSchedule(id: String): WorkoutSchedule? =
         _schedules.value.find { it.id == id }
 
+    /**
+     * Mengganti seluruh jadwal dengan data dari server (atau mengosongkan saat login/logout akun lain).
+     * Tidak mengirim apa pun balik ke server.
+     */
+    fun replaceAll(list: List<WorkoutSchedule>) {
+        _schedules.value = list
+        persistSchedules()
+    }
+
     fun setActive(id: String, active: Boolean) {
         _schedules.update { list ->
             list.map {
@@ -116,6 +126,7 @@ object ScheduleRepository {
             }
         }
         persistSchedules()
+        RemoteSync.pushActive(id, active)
     }
 
     fun save(schedule: WorkoutSchedule) {
@@ -128,11 +139,13 @@ object ScheduleRepository {
             }
         }
         persistSchedules()
+        RemoteSync.pushSchedule(stamped)
     }
 
     fun delete(id: String) {
         _schedules.update { list -> list.filter { id != it.id } }
         persistSchedules()
+        RemoteSync.deleteSchedule(id)
     }
 
     fun updateSettings(newSettings: ReminderSettings) {

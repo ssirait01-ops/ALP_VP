@@ -8,11 +8,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bruce.alp.data.model.FitnessLevel
 import com.bruce.alp.data.model.GymGoal
+import com.bruce.alp.data.remote.ApiClient
+import com.bruce.alp.data.remote.ApiException
+import com.bruce.alp.data.remote.TokenStore
+import com.bruce.alp.data.repository.AuthRepository
 import com.bruce.alp.data.repository.DummyUserRepository
 import com.bruce.alp.ui.auth.AuthValidator
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 data class EditProfileUiState(
     val photoUrl: String? = null,
@@ -28,6 +33,8 @@ data class EditProfileUiState(
 sealed interface EditProfileEvent {
     data object Saved : EditProfileEvent
     data object PhotoPickerUnavailable : EditProfileEvent
+    /** Server menolak perubahan (mis. username sudah dipakai); [message] boleh langsung ditampilkan. */
+    data class Error(val message: String) : EditProfileEvent
 }
 
 class EditProfileViewModel : ViewModel() {
@@ -86,19 +93,37 @@ class EditProfileViewModel : ViewModel() {
         }
 
         val currentUser = DummyUserRepository.currentUser.value
-        DummyUserRepository.updateCurrentUser(
-            currentUser.copy(
-                username = uiState.username.trim(),
-                bio = uiState.bio.trim(),
-                photoUrl = uiState.photoUrl,
-                goal = uiState.goal,
-                level = uiState.level,
-                favoriteGym = uiState.favoriteGym.trim(),
-            ),
+        val edited = currentUser.copy(
+            username = uiState.username.trim(),
+            bio = uiState.bio.trim(),
+            photoUrl = uiState.photoUrl,
+            goal = uiState.goal,
+            level = uiState.level,
+            favoriteGym = uiState.favoriteGym.trim(),
         )
 
         viewModelScope.launch {
-            _events.send(EditProfileEvent.Saved)
+            // Tanpa token (belum login ke server) perubahan hanya disimpan di HP.
+            if (TokenStore.get() == null) {
+                DummyUserRepository.updateCurrentUser(edited)
+                _events.send(EditProfileEvent.Saved)
+                return@launch
+            }
+            try {
+                val body = JSONObject()
+                    .put("username", edited.username)
+                    .put("bio", edited.bio)
+                    .put("goal", edited.goal.name)
+                    .put("level", edited.level.name)
+                    .put("favoriteGym", edited.favoriteGym)
+                val json = ApiClient.request("PATCH", "me", body)
+                val saved = json?.optJSONObject("user")?.let(AuthRepository::parseUser) ?: edited
+                // Foto belum disimpan ke server (belum ada upload), jadi foto lokal dipertahankan.
+                DummyUserRepository.updateCurrentUser(saved.copy(photoUrl = edited.photoUrl ?: saved.photoUrl))
+                _events.send(EditProfileEvent.Saved)
+            } catch (e: ApiException) {
+                _events.send(EditProfileEvent.Error(e.message ?: "Gagal menyimpan profil."))
+            }
         }
     }
 

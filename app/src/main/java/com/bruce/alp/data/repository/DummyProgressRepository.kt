@@ -48,6 +48,19 @@ object DummyProgressRepository {
     fun totalPoints(): Int = _pointEntries.value.sumOf { it.points }
 
     /**
+     * Mengganti data dummy dengan riwayat asli dari server (lihat RemoteSync.refreshStats).
+     * Streak dihitung ulang dengan kalkulator yang sama dari jadwal aktif.
+     */
+    fun replaceAll(workouts: List<CompletedWorkout>, entries: List<PointEntry>) {
+        val scheduledDays = ScheduleRepository.schedules.value
+            .filter { it.isActive }
+            .flatMapTo(mutableSetOf()) { it.days }
+        _completedWorkouts.value = workouts
+        _pointEntries.value = entries
+        _streakInfo.value = StreakCalculator.streakInfo(workouts, scheduledDays, LocalDate.now())
+    }
+
+    /**
      * 12 minggu terakhir, mengikuti hari efektif di jadwal. Sebagian sesi
      * sengaja dilewatkan, sementara 7 hari terakhir selalu selesai supaya
      * demo streak terlihat hidup.
