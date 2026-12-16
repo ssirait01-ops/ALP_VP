@@ -3,6 +3,7 @@ package com.bruce.alp.ui.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bruce.alp.data.model.UserProfile
+import com.bruce.alp.data.repository.AuthRepository
 import com.bruce.alp.data.repository.DummyUserRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
@@ -40,6 +41,8 @@ class ProfileViewModel : ViewModel() {
     val events = _events.receiveAsFlow()
 
     fun onLogoutClicked() {
+        // Hapus token supaya sesi login berikutnya tidak memakai akun lama.
+        AuthRepository.logout()
         viewModelScope.launch {
             _events.send(ProfileEvent.LoggedOut)
         }

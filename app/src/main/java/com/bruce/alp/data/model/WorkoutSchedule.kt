@@ -7,6 +7,8 @@ data class ScheduleExercise(
     val name: String,
     val sets: Int,
     val reps: Int,
+    /** ID gerakan di panduan (ExerciseRepository). Kosong = dicocokkan lewat nama. */
+    val exerciseId: String? = null,
 )
 
 data class WorkoutSchedule(
@@ -29,6 +31,7 @@ enum class MessageStyle {
 
 data class ReminderSettings(
     val beforeWorkoutEnabled: Boolean = true,
+    val startWorkoutEnabled: Boolean = true,
     val missedWorkoutEnabled: Boolean = true,
     val messageStyle: MessageStyle = MessageStyle.SANTAI,
 )

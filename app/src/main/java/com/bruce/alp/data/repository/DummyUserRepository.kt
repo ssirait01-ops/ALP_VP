@@ -104,6 +104,23 @@ object DummyUserRepository {
 
     fun findUser(username: String): UserProfile? = _users.value[username]
 
+    /** Menyimpan profil dari server (profil teman, hasil follow) ke daftar user lokal. */
+    fun upsertUser(profile: UserProfile) {
+        _users.update { it + (profile.username to profile) }
+        if (profile.username == _currentUser.value.username) {
+            _currentUser.value = profile.copy(isFollowing = false)
+        }
+    }
+
+    /**
+     * Dipakai setelah login/register ke server: profil asli menjadi user aktif dan
+     * user dummy dibuang, supaya yang tampil hanya akun sungguhan.
+     */
+    fun signIn(profile: UserProfile) {
+        _currentUser.value = profile
+        _users.value = mapOf(profile.username to profile)
+    }
+
     /** Username contoh untuk membuka halaman OtherUserProfileScreen. */
     fun previewUsernameFor(currentUsername: String): String? =
         _users.value.values.firstOrNull { it.username != currentUsername }?.username

@@ -42,6 +42,8 @@ class ReminderScheduler(context: Context) {
         val enabled = schedule.isActive && when (type) {
             ReminderType.BEFORE_WORKOUT ->
                 settings.beforeWorkoutEnabled && schedule.reminderEnabled
+            ReminderType.AT_START ->
+                settings.startWorkoutEnabled && schedule.reminderEnabled
             ReminderType.MISSED_WORKOUT -> settings.missedWorkoutEnabled
         }
         if (!enabled) return
@@ -57,10 +59,15 @@ class ReminderScheduler(context: Context) {
         )
         val triggerMillis = next.triggerAt.toInstant().toEpochMilli()
 
-        if (canScheduleExact()) {
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
-        } else {
-            // Tanpa izin alarm presisi, sistem boleh menunda notifikasi.
+        try {
+            if (canScheduleExact()) {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
+            } else {
+                // Tanpa izin alarm presisi, sistem boleh menunda notifikasi beberapa menit.
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
+            }
+        } catch (_: SecurityException) {
+            // Izin alarm presisi dicabut tepat saat dipasang.
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
         }
     }

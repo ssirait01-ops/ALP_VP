@@ -1,6 +1,5 @@
 package com.bruce.alp.navigation
 
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -15,7 +14,7 @@ import com.bruce.alp.ui.auth.LoginRoute
 import com.bruce.alp.ui.auth.RegisterRoute
 import com.bruce.alp.ui.calendar.CalendarRoute
 import com.bruce.alp.ui.dashboard.DashboardRoute
-import com.bruce.alp.ui.dashboard.PlaceholderScreen
+import com.bruce.alp.ui.friends.FriendsRoute
 import com.bruce.alp.ui.exercise.ExerciseDetailRoute
 import com.bruce.alp.ui.exercise.ExerciseListRoute
 import com.bruce.alp.ui.points.PointsStreakRoute
@@ -23,10 +22,12 @@ import com.bruce.alp.ui.profile.EditProfileRoute
 import com.bruce.alp.ui.profile.OtherUserProfileRoute
 import com.bruce.alp.ui.profile.ProfileRoute
 import com.bruce.alp.ui.progress.ProgressRoute
+import com.bruce.alp.ui.schedule.ProgramRecommendationRoute
 import com.bruce.alp.ui.schedule.ScheduleFormRoute
 import com.bruce.alp.ui.schedule.ScheduleListRoute
 import com.bruce.alp.ui.settings.ReminderSettingsRoute
 import com.bruce.alp.ui.settings.RequestNotificationPermission
+import com.bruce.alp.ui.workout.ScheduleDetailRoute
 import com.bruce.alp.ui.workout.WorkoutSessionRoute
 
 @Composable
@@ -37,9 +38,6 @@ fun AppNavGraph(
     Scaffold(
         modifier = modifier,
         bottomBar = { AppBottomBar(navController) },
-        // Tiap layar sudah menangani status bar lewat TopAppBar / statusBarsPadding.
-        // Jangan menambah inset yang sama di NavHost agar konten tidak turun dua kali.
-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { innerPadding ->
         NavHost(
             navController = navController,
@@ -86,7 +84,8 @@ fun AppNavGraph(
                 ScheduleListRoute(
                     onBack = { navController.popBackStack() },
                     onAdd = { navController.navigate(Routes.SCHEDULE_ADD) },
-                    onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                    onRecommend = { navController.navigate(Routes.SCHEDULE_RECOMMEND) },
+                    onEdit = { id -> navController.navigate(Routes.scheduleDetail(id)) },
                     onOpenSettings = { navController.navigate(Routes.REMINDER_SETTINGS) },
                 )
             }
@@ -103,7 +102,9 @@ fun AppNavGraph(
             }
 
             composable(Routes.FRIENDS) {
-                PlaceholderScreen(title = "Teman")
+                FriendsRoute(
+                    onOpenUser = { navController.navigate(Routes.userProfile(it)) },
+                )
             }
 
             composable(Routes.PROFILE) {
@@ -129,7 +130,7 @@ fun AppNavGraph(
                 )
             }
 
-            // --- Progres, Kalender, Poin & Streak ---
+            // --- Progres, kalender, poin & streak ---
             composable(Routes.PROGRESS) {
                 ProgressRoute(onBack = { navController.popBackStack() })
             }
@@ -147,6 +148,10 @@ fun AppNavGraph(
                 ScheduleFormRoute(onBack = { navController.popBackStack() })
             }
 
+            composable(Routes.SCHEDULE_RECOMMEND) {
+                ProgramRecommendationRoute(onBack = { navController.popBackStack() })
+            }
+
             composable(
                 route = Routes.SCHEDULE_EDIT,
                 arguments = listOf(
@@ -154,6 +159,21 @@ fun AppNavGraph(
                 ),
             ) {
                 ScheduleFormRoute(onBack = { navController.popBackStack() })
+            }
+
+            composable(
+                route = Routes.SCHEDULE_DETAIL,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SCHEDULE_ID) { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                val scheduleId = backStackEntry.arguments?.getString(Routes.ARG_SCHEDULE_ID).orEmpty()
+                ScheduleDetailRoute(
+                    scheduleId = scheduleId,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { id -> navController.navigate(Routes.scheduleEdit(id)) },
+                    onStart = { id -> navController.navigate(Routes.workoutSession(id)) },
+                )
             }
 
             composable(Routes.REMINDER_SETTINGS) {
@@ -173,7 +193,16 @@ fun AppNavGraph(
                 )
             }
 
-            composable(Routes.WORKOUT_SESSION) {
+            composable(
+                route = Routes.WORKOUT_SESSION_ROUTE,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SCHEDULE_ID) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                ),
+            ) {
                 WorkoutSessionRoute(
                     onClose = { navController.popBackStack() },
                 )

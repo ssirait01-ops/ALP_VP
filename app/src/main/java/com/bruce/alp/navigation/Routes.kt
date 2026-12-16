@@ -18,11 +18,15 @@ object Routes {
     // Panduan gerakan dan sesi latihan
     const val EXERCISE_DETAIL = "exercise/{exerciseId}"
     const val WORKOUT_SESSION = "workout_session"
+    // Pola rute sesi: scheduleId opsional (tanpa scheduleId = sesi demo dari tab Gerakan).
+    const val WORKOUT_SESSION_ROUTE = "workout_session?scheduleId={scheduleId}"
+    const val SCHEDULE_DETAIL = "schedule_detail/{scheduleId}"
 
     const val ARG_USERNAME = "username"
     const val ARG_EXERCISE_ID = "exerciseId"
 
     const val SCHEDULE_ADD = "schedule_add"
+    const val SCHEDULE_RECOMMEND = "schedule_recommend"
     const val SCHEDULE_EDIT = "schedule_edit/{scheduleId}"
     const val REMINDER_SETTINGS = "reminder_settings"
     const val ARG_SCHEDULE_ID = "scheduleId"
@@ -35,6 +39,10 @@ object Routes {
     fun scheduleEdit(id: String): String = "schedule_edit/${Uri.encode(id)}"
 
     fun userProfile(username: String): String = "user/${Uri.encode(username)}"
+
+    fun scheduleDetail(id: String): String = "schedule_detail/${Uri.encode(id)}"
+
+    fun workoutSession(scheduleId: String): String = "workout_session?scheduleId=${Uri.encode(scheduleId)}"
 
     fun exerciseDetail(exerciseId: String): String = "exercise/${Uri.encode(exerciseId)}"
 }

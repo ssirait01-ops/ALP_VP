@@ -44,7 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bruce.alp.R
-import com.bruce.alp.data.model.ScheduleExercise
+import com.bruce.alp.ui.exercise.ExercisePickerDialog
 import com.bruce.alp.ui.components.PrimaryButton
 import com.bruce.alp.ui.components.SecondaryButton
 import java.time.DayOfWeek
@@ -217,7 +217,8 @@ fun ScheduleFormRoute(
     }
 
     if (showExerciseDialog) {
-        ExerciseDialog(
+        // Gerakan dipilih dari panduan (cari + filter), bukan diketik sendiri.
+        ExercisePickerDialog(
             onDismiss = { showExerciseDialog = false },
             onConfirm = {
                 viewModel.onAddExercise(it)
@@ -266,59 +267,6 @@ private fun TimeDialog(
         confirmButton = {
             TextButton(
                 onClick = { onConfirm(LocalTime.of(pickerState.hour, pickerState.minute)) },
-            ) { Text(stringResource(R.string.action_ok)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
-        },
-    )
-}
-
-@Composable
-private fun ExerciseDialog(
-    onDismiss: () -> Unit,
-    onConfirm: (ScheduleExercise) -> Unit,
-) {
-    var name by rememberSaveable { mutableStateOf("") }
-    var sets by rememberSaveable { mutableStateOf("3") }
-    var reps by rememberSaveable { mutableStateOf("10") }
-    val setCount = sets.toIntOrNull()?.takeIf { it > 0 }
-    val repCount = reps.toIntOrNull()?.takeIf { it > 0 }
-    val numberKeyboard = KeyboardOptions(keyboardType = KeyboardType.Number)
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.exercise_add)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.exercise_name)) },
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = sets,
-                    onValueChange = { sets = it.take(2) },
-                    label = { Text(stringResource(R.string.exercise_sets)) },
-                    keyboardOptions = numberKeyboard,
-                    singleLine = true,
-                )
-                OutlinedTextField(
-                    value = reps,
-                    onValueChange = { reps = it.take(3) },
-                    label = { Text(stringResource(R.string.exercise_reps)) },
-                    keyboardOptions = numberKeyboard,
-                    singleLine = true,
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = name.isNotBlank() && setCount != null && repCount != null,
-                onClick = {
-                    onConfirm(ScheduleExercise(name.trim(), setCount!!, repCount!!))
-                },
             ) { Text(stringResource(R.string.action_ok)) }
         },
         dismissButton = {

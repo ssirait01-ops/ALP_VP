@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  bio          String   @default("")
+  photoUrl     String?
+  goal         String   @default("MAINTAIN")   // BULKING | CUTTING | MAINTAIN
+  level        String   @default("BEGINNER")   // BEGINNER | INTERMEDIATE | ADVANCED
+  favoriteGym  String   @default("")
+  createdAt    DateTime @default(now())
+
+  schedules Schedule[]
+  workouts  Workout[]
+  points    PointEntry[]
+  // Teman: following = akun yang saya ikuti, followers = akun yang mengikuti saya.
+  following Follow[] @relation("Following")
+  followers Follow[] @relation("Followers")
+}
+
+model Schedule {
+  id               String   @id @default(cuid())
+  userId           String
+  name             String
+  // Hari disimpan sebagai teks dipisah koma, mis. "MONDAY,WEDNESDAY" (nama java.time.DayOfWeek).
+  days             String
+  // Format 24 jam "HH:mm".
+  time             String
+  isActive         Boolean  @default(true)
+  reminderEnabled  Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercises ScheduleExercise[]
+
+  @@index([userId])
+}
+
+model ScheduleExercise {
+  id          String  @id @default(cuid())
+  scheduleId  String
+  position    Int
+  name        String
+  sets        Int
+  reps        Int
+  exerciseId  String?
+
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@index([scheduleId])
+}
+
+// Satu sesi latihan yang sudah selesai (CompletedWorkout di aplikasi).
+model Workout {
+  id              String   @id @default(cuid())
+  userId          String
+  scheduleId      String?
+  name            String
+  // Tanggal lokal "YYYY-MM-DD".
+  date            String
+  durationMinutes Int
+  volumeKg        Int      @default(0)
+  completedSets   Int      @default(0)
+  totalSets       Int      @default(0)
+  pointsEarned    Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+model PointEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  date      String
+  // WORKOUT_ON_SCHEDULE | STREAK_BONUS_7 | MILESTONE_30 | EXTRA_WORKOUT
+  reason    String
+  points    Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+// Relasi ikuti: followerId mengikuti followingId.
+model Follow {
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("Following", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("Followers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
+  @@index([followingId])
+}

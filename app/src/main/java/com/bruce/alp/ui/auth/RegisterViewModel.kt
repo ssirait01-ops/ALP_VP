@@ -6,7 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bruce.alp.data.repository.DummyUserRepository
+import com.bruce.alp.data.remote.ApiException
+import com.bruce.alp.data.repository.AuthRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
@@ -21,6 +22,8 @@ data class RegisterUiState(
     @param:StringRes val passwordError: Int? = null,
     @param:StringRes val confirmPasswordError: Int? = null,
     val isSubmitting: Boolean = false,
+    /** Pesan error dari server (mis. "Email sudah terdaftar."). */
+    val submitError: String? = null,
 )
 
 sealed interface RegisterEvent {
@@ -74,10 +77,18 @@ class RegisterViewModel : ViewModel() {
             return
         }
 
-        uiState = uiState.copy(isSubmitting = true)
-        DummyUserRepository.register(uiState.username.trim())
+        uiState = uiState.copy(isSubmitting = true, submitError = null)
         viewModelScope.launch {
-            _events.send(RegisterEvent.Success)
+            try {
+                AuthRepository.register(
+                    email = uiState.email,
+                    username = uiState.username,
+                    password = uiState.password,
+                )
+                _events.send(RegisterEvent.Success)
+            } catch (e: ApiException) {
+                uiState = uiState.copy(isSubmitting = false, submitError = e.message)
+            }
         }
     }
 }

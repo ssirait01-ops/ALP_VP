@@ -106,6 +106,13 @@ fun RegisterScreen(
                 errorMessage = state.confirmPasswordError?.let { stringResource(it) },
                 imeAction = ImeAction.Done,
             )
+            state.submitError?.let { message ->
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             Spacer(modifier = Modifier.height(2.dp))
             PrimaryButton(
                 text = stringResource(R.string.action_register),
