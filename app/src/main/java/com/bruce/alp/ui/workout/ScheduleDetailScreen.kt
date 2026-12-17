@@ -65,11 +65,10 @@ fun ScheduleDetailRoute(
     onEdit: (String) -> Unit,
     onStart: (String) -> Unit,
 ) {
-    // Notifikasi istirahat butuh izin notifikasi; diminta di sini sebelum sesi dimulai.
     RequestNotificationPermission()
 
     val schedules by ScheduleRepository.schedules.collectAsStateWithLifecycle()
-    // Daftar gerakan panduan dipantau supaya tutorial muncul begitu datanya selesai diunduh.
+
     val library by ExerciseRepository.exercises.collectAsStateWithLifecycle()
 
     val schedule = schedules.firstOrNull { it.id == scheduleId }
@@ -97,10 +96,8 @@ private fun ScheduleDetailScreen(
     onEdit: () -> Unit,
     onStart: () -> Unit,
 ) {
-    // Gerakan yang tutorialnya sedang dibuka (null = lembar tutorial tertutup).
     var guide by remember { mutableStateOf<Exercise?>(null) }
 
-    // Lama istirahat: pilihan terakhir diingat, dan dikunci saat sesi dimulai.
     val context = LocalContext.current
     var restSeconds by remember { mutableStateOf(RestSettings.get(context)) }
 

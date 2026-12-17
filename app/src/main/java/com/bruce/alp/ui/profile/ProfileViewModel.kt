@@ -23,7 +23,6 @@ sealed interface ProfileEvent {
 }
 
 class ProfileViewModel : ViewModel() {
-
     val uiState: StateFlow<ProfileUiState> = DummyUserRepository.currentUser
         .map { user ->
             ProfileUiState(
@@ -41,7 +40,6 @@ class ProfileViewModel : ViewModel() {
     val events = _events.receiveAsFlow()
 
     fun onLogoutClicked() {
-        // Hapus token supaya sesi login berikutnya tidak memakai akun lama.
         AuthRepository.logout()
         viewModelScope.launch {
             _events.send(ProfileEvent.LoggedOut)

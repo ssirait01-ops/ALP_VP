@@ -16,7 +16,6 @@ class ApiException(message: String, val status: Int = 0) : Exception(message)
  * jadi tidak perlu library tambahan.
  */
 object ApiClient {
-
     /**
      * Memanggil endpoint backend. Mengembalikan body JSON, atau null kalau body kosong (mis. 204).
      * Melempar [ApiException] untuk status non-2xx (pesan dari server) dan gangguan jaringan.

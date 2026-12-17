@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const config = require('../config');
-const prisma = require('../db');
+const userModel = require('../models/userModel');
 const { HttpError } = require('../utils/httpError');
 
 function signToken(user) {
@@ -21,7 +21,7 @@ async function requireAuth(req, res, next) {
       throw new HttpError(401, 'Token tidak valid atau kedaluwarsa. Silakan login lagi.');
     }
 
-    const user = await prisma.user.findUnique({ where: { id: payload.sub } });
+    const user = await userModel.findById(payload.sub);
     if (!user) throw new HttpError(401, 'Akun tidak ditemukan.');
     req.user = user;
     next();

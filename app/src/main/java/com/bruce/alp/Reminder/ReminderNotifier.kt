@@ -18,7 +18,6 @@ import com.bruce.alp.data.model.WorkoutSchedule
 import java.time.format.DateTimeFormatter
 
 object ReminderNotifier {
-
     private const val CHANNEL_ID = "workout_reminder"
 
     fun createChannel(context: Context) {
@@ -95,7 +94,6 @@ object ReminderNotifier {
             NotificationManagerCompat.from(context)
                 .notify("${schedule.id}-${type.name}".hashCode(), notification)
         } catch (_: SecurityException) {
-            // Izin dicabut tepat sebelum notifikasi dikirim.
         }
     }
 }

@@ -14,15 +14,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
-/**
- * Sumber data dummy untuk Progres, Kalender, dan Poin & Streak.
- *
- * Riwayat latihan dibangkitkan dari hari-hari di [ScheduleRepository] supaya
- * kalender dan jadwal selalu konsisten. Semua data hanya di memori; nanti
- * tinggal ganti isi StateFlow dengan API asli.
- */
 object DummyProgressRepository {
-
     private val seedDate: LocalDate = LocalDate.now()
     private val seedSchedules: List<WorkoutSchedule> =
         ScheduleRepository.schedules.value.filter { it.isActive }

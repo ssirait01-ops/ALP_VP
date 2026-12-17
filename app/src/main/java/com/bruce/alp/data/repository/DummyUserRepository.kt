@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.update
  * dengan panggilan repository/API — ViewModel tidak perlu diubah banyak.
  */
 object DummyUserRepository {
-
     private val demoCurrentUser = UserProfile(
         username = "steven_lifts",
         bio = "Musim bulking, tanpa alasan untuk bolos. Fokus latihan compound dan asupan protein yang cukup. 🏋️",

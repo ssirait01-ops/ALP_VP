@@ -25,7 +25,6 @@ data class TemplateSession(
  * (bukan level/tujuan), sesuai PRD.
  */
 object ProgramTemplates {
-
     val dayCounts: List<Int> = (1..7).toList()
 
     private fun ex(label: String, sets: Int, reps: Int, vararg queries: String) =

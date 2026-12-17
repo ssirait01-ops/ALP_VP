@@ -38,7 +38,6 @@ sealed interface EditProfileEvent {
 }
 
 class EditProfileViewModel : ViewModel() {
-
     var uiState by mutableStateOf(EditProfileUiState())
         private set
 
@@ -79,7 +78,6 @@ class EditProfileViewModel : ViewModel() {
     }
 
     fun onChangePhotoClicked() {
-        // Placeholder: nanti diganti dengan image picker.
         viewModelScope.launch {
             _events.send(EditProfileEvent.PhotoPickerUnavailable)
         }
@@ -103,7 +101,6 @@ class EditProfileViewModel : ViewModel() {
         )
 
         viewModelScope.launch {
-            // Tanpa token (belum login ke server) perubahan hanya disimpan di HP.
             if (TokenStore.get() == null) {
                 DummyUserRepository.updateCurrentUser(edited)
                 _events.send(EditProfileEvent.Saved)
@@ -118,7 +115,7 @@ class EditProfileViewModel : ViewModel() {
                     .put("favoriteGym", edited.favoriteGym)
                 val json = ApiClient.request("PATCH", "me", body)
                 val saved = json?.optJSONObject("user")?.let(AuthRepository::parseUser) ?: edited
-                // Foto belum disimpan ke server (belum ada upload), jadi foto lokal dipertahankan.
+
                 DummyUserRepository.updateCurrentUser(saved.copy(photoUrl = edited.photoUrl ?: saved.photoUrl))
                 _events.send(EditProfileEvent.Saved)
             } catch (e: ApiException) {

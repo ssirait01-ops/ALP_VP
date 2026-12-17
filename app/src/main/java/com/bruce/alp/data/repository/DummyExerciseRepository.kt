@@ -5,7 +5,6 @@ import com.bruce.alp.data.model.ExerciseLevel
 import com.bruce.alp.data.model.MuscleGroup
 
 object DummyExerciseRepository {
-
     private val exercises = listOf(
         Exercise(
             id = "bench-press",

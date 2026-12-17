@@ -5,7 +5,6 @@ import androidx.core.content.edit
 
 /** Lama istirahat antar set. Pilihan terakhir pengguna diingat untuk sesi berikutnya. */
 object RestSettings {
-
     const val DEFAULT_SECONDS = 90
     val OPTIONS = listOf(30, 60, 90, 120, 180)
 

@@ -38,7 +38,6 @@ data class PointsUiState(
 )
 
 class PointsStreakViewModel : ViewModel() {
-
     private val today = LocalDate.now()
     private val milestones = listOf(3, 7, 14, 30)
 

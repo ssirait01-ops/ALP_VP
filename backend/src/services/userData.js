@@ -1,22 +1,15 @@
-const prisma = require('../db');
 const streak = require('../domain/streak');
 const dates = require('../utils/dates');
-const { toUser } = require('./serializers');
+const scheduleModel = require('../models/scheduleModel');
+const workoutModel = require('../models/workoutModel');
+const followModel = require('../models/followModel');
+const { toUser } = require('../views/userView');
 
-/** Hari-hari latihan = gabungan hari dari semua jadwal aktif milik user. */
-async function getScheduledDays(userId) {
-  const schedules = await prisma.schedule.findMany({
-    where: { userId, isActive: true },
-    select: { days: true },
-  });
-  const days = new Set();
-  schedules.forEach((s) => s.days.split(',').filter(Boolean).forEach((d) => days.add(d)));
-  return days;
-}
+const getScheduledDays = (userId) => scheduleModel.getScheduledDays(userId);
 
 async function getStreakInfo(userId, today = dates.today()) {
   const [workouts, scheduledDays] = await Promise.all([
-    prisma.workout.findMany({ where: { userId }, select: { date: true } }),
+    workoutModel.listDates(userId),
     getScheduledDays(userId),
   ]);
   return streak.streakInfo(workouts, scheduledDays, today);
@@ -26,13 +19,9 @@ async function getStreakInfo(userId, today = dates.today()) {
 async function getSocialInfo(userId, viewerId) {
   const viewing = viewerId && viewerId !== userId;
   const [followersCount, followingCount, relation] = await Promise.all([
-    prisma.follow.count({ where: { followingId: userId } }),
-    prisma.follow.count({ where: { followerId: userId } }),
-    viewing
-      ? prisma.follow.findUnique({
-        where: { followerId_followingId: { followerId: viewerId, followingId: userId } },
-      })
-      : null,
+    followModel.countFollowers(userId),
+    followModel.countFollowing(userId),
+    viewing ? followModel.find(viewerId, userId) : null,
   ]);
   return { followersCount, followingCount, isFollowing: Boolean(relation) };
 }

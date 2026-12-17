@@ -27,7 +27,6 @@ sealed interface LoginEvent {
 }
 
 class LoginViewModel : ViewModel() {
-
     var uiState by mutableStateOf(LoginUiState())
         private set
 

@@ -17,7 +17,6 @@ import kotlinx.coroutines.launch
  * Karena itu repository dan channel notifikasi disiapkan di sini, bukan di MainActivity.
  */
 class AlpApp : Application() {
-
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     override fun onCreate() {
@@ -26,7 +25,6 @@ class AlpApp : Application() {
         TokenStore.init(this)
         ReminderNotifier.createChannel(this)
 
-        // Setiap jadwal atau pengaturan berubah, semua alarm dipasang ulang.
         val scheduler = ReminderScheduler(this)
         appScope.launch {
             combine(ScheduleRepository.schedules, ScheduleRepository.settings) { _, _ -> }

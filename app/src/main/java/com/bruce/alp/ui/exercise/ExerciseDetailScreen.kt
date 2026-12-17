@@ -145,8 +145,6 @@ fun ExerciseGuideContent(
             fontWeight = FontWeight.SemiBold,
         )
 
-        // Data API berbahasa Inggris: diterjemahkan ke Indonesia saat gerakan dibuka.
-        // Data contoh (tanpa imageUrl) sudah berbahasa Indonesia.
         val context = LocalContext.current
         var steps by remember(exercise.id) { mutableStateOf(exercise.steps) }
         var translating by remember(exercise.id) { mutableStateOf(false) }
@@ -193,7 +191,6 @@ fun ExerciseGuideContent(
             )
         }
 
-        // Wajib: syarat pemakaian ExerciseDB gratis.
         if (exercise.imageUrl != null) {
             Text(
                 text = "Data dan GIF gerakan: ExerciseDB oleh AscendAPI (ascendapi.com)",
@@ -252,7 +249,7 @@ private fun ExerciseMedia(
 ) {
     val shape = RoundedCornerShape(20.dp)
     val context = LocalContext.current
-    // ImageLoader dengan decoder GIF supaya GIF bergerak (tanpa ini hanya frame pertama).
+
     val gifLoader = remember(context) {
         ImageLoader.Builder(context)
             .components { add(ImageDecoderDecoder.Factory()) }

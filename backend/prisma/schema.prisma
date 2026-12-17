@@ -14,15 +14,15 @@ model User {
   passwordHash String
   bio          String   @default("")
   photoUrl     String?
-  goal         String   @default("MAINTAIN")   // BULKING | CUTTING | MAINTAIN
-  level        String   @default("BEGINNER")   // BEGINNER | INTERMEDIATE | ADVANCED
+  goal         String   @default("MAINTAIN")
+  level        String   @default("BEGINNER")
   favoriteGym  String   @default("")
   createdAt    DateTime @default(now())
 
   schedules Schedule[]
   workouts  Workout[]
   points    PointEntry[]
-  // Teman: following = akun yang saya ikuti, followers = akun yang mengikuti saya.
+
   following Follow[] @relation("Following")
   followers Follow[] @relation("Followers")
 }
@@ -31,9 +31,9 @@ model Schedule {
   id               String   @id @default(cuid())
   userId           String
   name             String
-  // Hari disimpan sebagai teks dipisah koma, mis. "MONDAY,WEDNESDAY" (nama java.time.DayOfWeek).
+
   days             String
-  // Format 24 jam "HH:mm".
+
   time             String
   isActive         Boolean  @default(true)
   reminderEnabled  Boolean  @default(true)
@@ -60,13 +60,12 @@ model ScheduleExercise {
   @@index([scheduleId])
 }
 
-// Satu sesi latihan yang sudah selesai (CompletedWorkout di aplikasi).
 model Workout {
   id              String   @id @default(cuid())
   userId          String
   scheduleId      String?
   name            String
-  // Tanggal lokal "YYYY-MM-DD".
+
   date            String
   durationMinutes Int
   volumeKg        Int      @default(0)
@@ -84,7 +83,7 @@ model PointEntry {
   id        String   @id @default(cuid())
   userId    String
   date      String
-  // WORKOUT_ON_SCHEDULE | STREAK_BONUS_7 | MILESTONE_30 | EXTRA_WORKOUT
+
   reason    String
   points    Int
   createdAt DateTime @default(now())
@@ -94,7 +93,6 @@ model PointEntry {
   @@index([userId, date])
 }
 
-// Relasi ikuti: followerId mengikuti followingId.
 model Follow {
   followerId  String
   followingId String

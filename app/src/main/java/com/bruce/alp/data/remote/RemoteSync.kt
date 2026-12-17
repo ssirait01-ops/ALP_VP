@@ -20,22 +20,11 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-/**
- * Jembatan antara repository lokal (yang dibaca semua layar) dan backend.
- *
- * Layar tidak tahu soal jaringan: setelah login, data server dimasukkan ke repository lokal,
- * dan setiap perubahan lokal (jadwal, sesi selesai) dikirim ke server di latar belakang.
- * Kalau server mati, aplikasi tetap jalan dengan data lokal; kegagalan kirim diabaikan
- * (akan tersinkron lagi saat login berikutnya).
- */
 object RemoteSync {
-
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
 
     private fun loggedIn(): Boolean = TokenStore.get() != null
-
-    // ---------- Setelah login ----------
 
     /** Tarik semua data akun dari server ke repository lokal. Dipanggil sekali setelah login. */
     suspend fun onLoggedIn() {
@@ -95,8 +84,6 @@ object RemoteSync {
         DummyUserRepository.updateCurrentUser(AuthRepository.parseUser(user))
     }
 
-    // ---------- Perubahan lokal -> server ----------
-
     fun pushSchedule(schedule: WorkoutSchedule) {
         if (!loggedIn()) return
         scope.launch { runCatching { putSchedule(schedule) } }
@@ -133,8 +120,6 @@ object RemoteSync {
             }
         }
     }
-
-    // ---------- Pembantu ----------
 
     private suspend fun putSchedule(schedule: WorkoutSchedule) {
         val exercises = JSONArray()

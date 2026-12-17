@@ -2,7 +2,6 @@ package com.bruce.alp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Brand palette — gampang diganti kalau warna dari Figma sudah tersedia.
 val Lime = Color(0xFFC9F31D)
 val LimeDark = Color(0xFF5A7D00)
 val LimeContainer = Color(0xFF2C3800)

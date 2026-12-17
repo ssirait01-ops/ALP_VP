@@ -63,7 +63,6 @@ data class SearchUser(
 
 /** Endpoint teman (api/friends): dashboard teman, cari akun, follow, dan unfollow. */
 object FriendsRepository {
-
     suspend fun dashboard(): FriendsDashboard {
         val json = ApiClient.request("GET", "friends/dashboard")
             ?: throw ApiException("Server tidak mengirim data.")
@@ -142,7 +141,7 @@ object FriendsRepository {
         val path = "friends/${java.net.URLEncoder.encode(username, "UTF-8")}/follow"
         val json = ApiClient.request(if (follow) "POST" else "DELETE", path)
         json?.optJSONObject("user")?.let { DummyUserRepository.upsertUser(AuthRepository.parseUser(it)) }
-        // Jumlah following milik sendiri berubah, jadi profil sendiri disegarkan.
+
         runCatching {
             ApiClient.request("GET", "me")?.optJSONObject("user")
                 ?.let { DummyUserRepository.updateCurrentUser(AuthRepository.parseUser(it)) }

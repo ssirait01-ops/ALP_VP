@@ -21,7 +21,7 @@ data class Exercise(
     val name: String,
     val muscle: MuscleGroup,
     val equipment: String,
-    // Null = data tidak punya level (ExerciseDB tidak menyediakannya).
+
     val level: ExerciseLevel? = null,
     val steps: List<String>,
     val imageUrl: String? = null,

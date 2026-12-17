@@ -31,7 +31,6 @@ sealed interface RegisterEvent {
 }
 
 class RegisterViewModel : ViewModel() {
-
     var uiState by mutableStateOf(RegisterUiState())
         private set
 

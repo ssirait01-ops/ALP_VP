@@ -14,7 +14,6 @@ import java.time.ZonedDateTime
 
 /** Memasang dan membatalkan alarm sistem untuk semua jadwal. */
 class ReminderScheduler(context: Context) {
-
     private val context = context.applicationContext
     private val alarmManager = this.context.getSystemService(AlarmManager::class.java)
     private val prefs = this.context.getSharedPreferences("reminder_alarms", Context.MODE_PRIVATE)
@@ -63,11 +62,9 @@ class ReminderScheduler(context: Context) {
             if (canScheduleExact()) {
                 alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
             } else {
-                // Tanpa izin alarm presisi, sistem boleh menunda notifikasi beberapa menit.
                 alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
             }
         } catch (_: SecurityException) {
-            // Izin alarm presisi dicabut tepat saat dipasang.
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerMillis, pendingIntent)
         }
     }

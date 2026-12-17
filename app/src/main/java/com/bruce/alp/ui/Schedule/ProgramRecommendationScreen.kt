@@ -64,12 +64,10 @@ data class ProgramUiState(
 }
 
 class ProgramRecommendationViewModel : ViewModel() {
-
     var uiState by mutableStateOf(ProgramUiState())
         private set
 
     fun onDayCountChange(count: Int) {
-        // Ganti jumlah hari = kembali ke hari yang disarankan untuk jumlah itu.
         uiState = uiState.copy(dayCount = count, days = ProgramTemplates.suggestedDays(count))
     }
 
@@ -94,7 +92,7 @@ class ProgramRecommendationViewModel : ViewModel() {
                     days = setOf(day),
                     time = state.time,
                     exercises = session.exercises.map { template ->
-                        // Cocokkan ke panduan gerakan supaya tutorial dan GIF tersedia.
+
                         val found = template.queries.firstNotNullOfOrNull { query ->
                             ExerciseRepository.resolve(null, query)
                         }

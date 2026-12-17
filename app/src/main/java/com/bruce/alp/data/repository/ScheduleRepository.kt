@@ -24,7 +24,6 @@ import java.time.LocalTime
  * [init] dipanggil di AlpApp.onCreate (sebelum Activity maupun receiver jalan).
  */
 object ScheduleRepository {
-
     private const val PREFS = "workout_schedule"
     private const val KEY_SCHEDULES = "schedules"
     private const val KEY_COMPLETIONS = "completions"
@@ -34,7 +33,6 @@ object ScheduleRepository {
     private const val KEY_STYLE = "message_style"
     private const val MAX_COMPLETIONS = 100
 
-    // Jadwal contoh, dipakai hanya saat aplikasi pertama kali dibuka.
     private val defaultSchedules = listOf(
         WorkoutSchedule(
             id = "1",

@@ -14,12 +14,10 @@ import com.bruce.alp.rest.RestSessionState
 import com.bruce.alp.ui.theme.ALPTheme
 
 class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Repository jadwal & alarm sudah disiapkan di AlpApp.
         ExerciseRepository.init(applicationContext)
 
         setContent {
@@ -34,7 +32,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Dipakai receiver timer istirahat: kalau aplikasi sedang terlihat, pop up di layar sudah cukup.
     override fun onStart() {
         super.onStart()
         RestSessionState.appVisible = true

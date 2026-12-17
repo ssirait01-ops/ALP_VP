@@ -24,14 +24,12 @@ data class ReminderTime(
 
 /** Perhitungan waktu murni (tanpa Android) supaya mudah dites. */
 object ReminderTimes {
-
     fun next(
         day: DayOfWeek,
         time: LocalTime,
         type: ReminderType,
         now: ZonedDateTime,
     ): ReminderTime {
-        // Mulai dari minggu lalu: cek bolos untuk sesi kemarin malam bisa jatuh hari ini.
         var date = now.toLocalDate()
             .minusWeeks(1)
             .with(TemporalAdjusters.nextOrSame(day))

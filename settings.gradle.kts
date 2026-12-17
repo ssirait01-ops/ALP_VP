@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "ALP"
 include(":app")
- 

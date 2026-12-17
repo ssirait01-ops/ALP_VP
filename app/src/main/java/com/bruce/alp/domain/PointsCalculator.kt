@@ -18,7 +18,6 @@ data class PointsLevelInfo(
 
 /** Level poin dihitung dari total poin, murni Kotlin dan mudah dites. */
 object PointsCalculator {
-
     fun levelInfo(totalPoints: Int): PointsLevelInfo {
         val safeTotal = totalPoints.coerceAtLeast(0)
         val level = PointLevel.entries.last { safeTotal >= it.minPoints }

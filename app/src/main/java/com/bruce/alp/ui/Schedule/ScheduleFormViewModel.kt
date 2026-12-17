@@ -29,7 +29,6 @@ data class ScheduleFormUiState(
 )
 
 class ScheduleFormViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
-
     private val existing: WorkoutSchedule? =
         savedStateHandle.get<String>(Routes.ARG_SCHEDULE_ID)
             ?.let(ScheduleRepository::findSchedule)

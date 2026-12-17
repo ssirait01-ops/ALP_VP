@@ -72,18 +72,15 @@ class WorkoutSessionViewModel(
     application: Application,
     savedStateHandle: SavedStateHandle,
 ) : AndroidViewModel(application) {
-
     private val app: Application get() = getApplication()
 
     private val scheduleId = savedStateHandle.get<String>(Routes.ARG_SCHEDULE_ID)
     private val schedule = scheduleId?.let(ScheduleRepository::findSchedule)
     private val scheduleKey = scheduleId ?: ActiveSessionStore.DEMO_KEY
 
-    // Sesi tersimpan (kalau ada) dilanjutkan; kalau tidak, sesi baru dimulai sekarang.
     private val restored: SavedSession? = ActiveSessionStore.load(app, scheduleKey)
     private val startMillis: Long = restored?.startMillis ?: System.currentTimeMillis()
 
-    // Lama istirahat dikunci saat sesi mulai, jadi selalu sama selama sesi ini.
     private val restSeconds: Int = restored?.restSeconds ?: RestSettings.get(app)
 
     private var restEndMillis: Long = restored?.restEndMillis ?: 0L
@@ -130,7 +127,6 @@ class WorkoutSessionViewModel(
         )
         _uiState.value = next
 
-        // Istirahat mulai setelah set selesai, kecuali set terakhir dari seluruh sesi.
         val completedAnotherSet = newCompleted > target.completedSets
         if (completedAnotherSet && next.completedSets < next.totalSets) {
             startRest()
@@ -151,7 +147,7 @@ class WorkoutSessionViewModel(
     fun addRestTime(seconds: Int) {
         if (restEndMillis <= 0L) return
         val now = System.currentTimeMillis()
-        if (restEndMillis <= now) return // sudah habis; tombol tidak ditampilkan lagi
+        if (restEndMillis <= now) return
         restEndMillis += seconds * 1_000L
         restTotalSeconds += seconds
         RestAlarm.schedule(app, restEndMillis)
@@ -161,9 +157,9 @@ class WorkoutSessionViewModel(
 
     fun finishSession() {
         if (_uiState.value.isFinished) return
-        // Dicatat supaya pengingat "bolos" tidak berbunyi untuk latihan yang sudah dilakukan.
+
         ScheduleRepository.markWorkoutCompleted()
-        // Kirim ke backend: server menghitung poin & streak, lalu Progres/Kalender/Poin ikut diperbarui.
+
         val finished = _uiState.value
         RemoteSync.submitWorkout(
             scheduleId = scheduleId?.takeIf { schedule != null },
@@ -186,8 +182,6 @@ class WorkoutSessionViewModel(
     }
 
     override fun onCleared() {
-        // Layar sesi ditinggalkan (tombol tutup / kembali): sesi dibuang beserta alarm istirahatnya.
-        // Kalau proses dimatikan sistem, onCleared tidak dipanggil dan sesi tersimpan untuk dilanjutkan.
         RestSessionState.sessionOpen = false
         RestAlarm.cancel(app)
         RestNotifier.cancel(app)
@@ -257,7 +251,7 @@ class WorkoutSessionViewModel(
 
     private fun buildSessionExercises(): List<SessionExercise> {
         val fromSchedule = schedule?.exercises.orEmpty().mapIndexed { index, item ->
-            // Gerakan yang tidak ketemu di panduan tetap ikut sesi, hanya tanpa tutorial.
+
             val exercise = ExerciseRepository.resolve(item.exerciseId, item.name)
                 ?: Exercise(
                     id = "custom-$index",
@@ -275,7 +269,6 @@ class WorkoutSessionViewModel(
         }
         if (fromSchedule.isNotEmpty()) return fromSchedule
 
-        // Sesi demo: satu gerakan dada, punggung, dan kaki, masing-masing 3 set.
         return pickDemoExercises().map {
             SessionExercise(key = it.id, exercise = it, targetSets = 3)
         }
@@ -289,7 +282,6 @@ class WorkoutSessionViewModel(
     }
 
     private companion object {
-        // Pop up "istirahat selesai" tampil sebentar sebelum hilang sendiri.
         const val FINISHED_SHOW_MS = 4_000L
     }
 }

@@ -88,7 +88,7 @@ fun ScheduleListScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
-        // Inset sistem sudah ditangani TopAppBar dan Scaffold luar (bottom nav).
+
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
@@ -130,7 +130,7 @@ fun ScheduleListScreen(
                 start = 16.dp,
                 end = 16.dp,
                 top = 4.dp,
-                // Ruang untuk FAB agar kartu terakhir tidak tertutup.
+
                 bottom = 96.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),

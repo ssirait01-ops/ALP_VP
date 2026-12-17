@@ -9,17 +9,15 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 class StreakCalculatorTest {
-
-    // Senin, 7 Desember 2026.
     private val today = LocalDate.of(2026, 12, 7)
     private val scheduledDays = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
 
     @Test
     fun restDaysDoNotBreakStreak() {
         val completed = setOf(
-            LocalDate.of(2026, 12, 2), // Rabu
-            LocalDate.of(2026, 12, 4), // Jumat
-            today,                     // Senin
+            LocalDate.of(2026, 12, 2),
+            LocalDate.of(2026, 12, 4),
+            today,
         )
         assertEquals(3, StreakCalculator.currentStreak(completed, scheduledDays, today))
     }
@@ -27,8 +25,8 @@ class StreakCalculatorTest {
     @Test
     fun oneMissedScheduledDayResetsStreak() {
         val completed = setOf(
-            LocalDate.of(2026, 12, 2), // Rabu, selesai
-            today,                     // Senin, selesai (Jumat 4 Des bolos)
+            LocalDate.of(2026, 12, 2),
+            today,
         )
         assertEquals(1, StreakCalculator.currentStreak(completed, scheduledDays, today))
     }
@@ -84,9 +82,9 @@ class StreakCalculatorTest {
         assertEquals(LocalDate.of(2026, 12, 13), week.last().first)
         assertEquals(DayOfWeek.SUNDAY, week.last().first.dayOfWeek)
 
-        assertEquals(DayStatus.MISSED, week.first().second)  // Senin sudah lewat
-        assertEquals(DayStatus.REST, week[1].second)         // Selasa istirahat
-        assertEquals(DayStatus.SCHEDULED, week[2].second)    // Rabu = hari ini
+        assertEquals(DayStatus.MISSED, week.first().second)
+        assertEquals(DayStatus.REST, week[1].second)
+        assertEquals(DayStatus.SCHEDULED, week[2].second)
     }
 
     @Test
@@ -101,7 +99,7 @@ class StreakCalculatorTest {
             month = YearMonth.of(2026, 12),
             today = today,
         )
-        // Tanggal terjadwal <= hari ini: 2, 4, 7 Des -> 2 selesai, 1 terlewat.
+
         assertEquals(2, compliance.completedSessions)
         assertEquals(1, compliance.missedSessions)
         assertTrue(compliance.compliance in 0.66f..0.67f)

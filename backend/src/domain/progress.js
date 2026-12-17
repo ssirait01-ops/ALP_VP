@@ -1,4 +1,3 @@
-// Port dari ProgressCalculator.kt.
 const dates = require('../utils/dates');
 
 function weeklyProgress(workouts, weeks, today) {

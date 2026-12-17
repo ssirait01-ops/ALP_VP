@@ -217,7 +217,6 @@ fun ScheduleFormRoute(
     }
 
     if (showExerciseDialog) {
-        // Gerakan dipilih dari panduan (cari + filter), bukan diketik sendiri.
         ExercisePickerDialog(
             onDismiss = { showExerciseDialog = false },
             onConfirm = {

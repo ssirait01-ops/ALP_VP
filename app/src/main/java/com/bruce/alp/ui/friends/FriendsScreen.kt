@@ -49,7 +49,6 @@ fun FriendsRoute(
     onOpenUser: (String) -> Unit,
     viewModel: FriendsViewModel = viewModel(),
 ) {
-    // Dijalankan setiap layar tampil lagi (mis. kembali dari profil teman setelah follow/unfollow).
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     FriendsScreen(

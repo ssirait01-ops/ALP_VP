@@ -28,7 +28,6 @@ data class FriendsUiState(
 )
 
 class FriendsViewModel : ViewModel() {
-
     var uiState by mutableStateOf(FriendsUiState())
         private set
 
@@ -56,7 +55,7 @@ class FriendsViewModel : ViewModel() {
             return
         }
         searchJob = viewModelScope.launch {
-            delay(350) // tunggu user selesai mengetik
+            delay(350)
             uiState = uiState.copy(isSearching = true)
             try {
                 val results = FriendsRepository.search(value)

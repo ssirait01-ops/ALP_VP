@@ -6,8 +6,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Font default sistem (Roboto). Kalau nanti ada file font dari Figma,
-// cukup ganti FontFamily.Default di sini.
 val Typography = Typography(
     displaySmall = TextStyle(
         fontFamily = FontFamily.Default,

@@ -1,11 +1,8 @@
-// Aturan poin. Semua angka ada di sini supaya mudah diubah tim.
-// Level mengikuti PointsCalculator.kt di aplikasi Android.
-
 const POINTS = {
-  WORKOUT_ON_SCHEDULE: 10, // sesi pada hari yang ada di jadwal
-  EXTRA_WORKOUT: 5, // sesi di luar hari jadwal
-  STREAK_BONUS_7: 50, // setiap kelipatan streak 7 hari
-  MILESTONE_30: 200, // setiap kelipatan streak 30 hari
+  WORKOUT_ON_SCHEDULE: 10,
+  EXTRA_WORKOUT: 5,
+  STREAK_BONUS_7: 50,
+  MILESTONE_30: 200,
 };
 
 const LEVELS = [

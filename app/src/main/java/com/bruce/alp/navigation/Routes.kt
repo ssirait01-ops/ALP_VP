@@ -9,16 +9,14 @@ object Routes {
     const val EDIT_PROFILE = "edit_profile"
     const val USER_PROFILE = "user/{username}"
 
-    // Tab navbar bawah
     const val HOME = "home"
     const val SCHEDULE = "schedule"
     const val EXERCISES = "exercises"
     const val FRIENDS = "friends"
 
-    // Panduan gerakan dan sesi latihan
     const val EXERCISE_DETAIL = "exercise/{exerciseId}"
     const val WORKOUT_SESSION = "workout_session"
-    // Pola rute sesi: scheduleId opsional (tanpa scheduleId = sesi demo dari tab Gerakan).
+
     const val WORKOUT_SESSION_ROUTE = "workout_session?scheduleId={scheduleId}"
     const val SCHEDULE_DETAIL = "schedule_detail/{scheduleId}"
 
@@ -31,7 +29,6 @@ object Routes {
     const val REMINDER_SETTINGS = "reminder_settings"
     const val ARG_SCHEDULE_ID = "scheduleId"
 
-    // Fitur progres, kalender, poin & streak
     const val PROGRESS = "progress"
     const val CALENDAR = "calendar"
     const val POINTS_STREAK = "points_streak"

@@ -12,7 +12,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api', require('./routes/users')); // /api/me dan /api/users/:username
+app.use('/api', require('./routes/users'));
 app.use('/api/schedules', require('./routes/schedules'));
 app.use('/api/workouts', require('./routes/workouts'));
 app.use('/api/stats', require('./routes/stats'));

@@ -1,5 +1,3 @@
-// Port dari StreakCalculator.kt di aplikasi Android supaya hasil hitungan sama.
-// Tanggal berupa teks "YYYY-MM-DD"; hari berupa nama java.time.DayOfWeek ("MONDAY", ...).
 const dates = require('../utils/dates');
 
 const MAX_LOOKBACK_DAYS = 3650;
@@ -77,7 +75,7 @@ function monthCompliance(workouts, scheduledDays, month, today) {
   for (let day = 1; day <= total; day++) {
     const date = `${month}-${String(day).padStart(2, '0')}`;
     if (!isScheduled(date, scheduledDays)) continue;
-    // Tanggal terjadwal yang sudah lewat, plus hari ini bila sudah selesai.
+
     if (dates.compare(date, today) < 0 || completed.has(date)) scheduledDates.push(date);
   }
 

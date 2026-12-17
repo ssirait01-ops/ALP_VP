@@ -22,22 +22,9 @@ enum class ExerciseLoadState { IDLE, LOADING, READY, FAILED }
 
 data class DownloadProgress(val loaded: Int = 0, val total: Int = 0)
 
-/**
- * Sumber data gerakan: ExerciseDB V1 (versi gratis, https://oss.exercisedb.dev).
- *
- * Alurnya:
- * 1. Server gratis membatasi 25 gerakan per request, jadi 1.500 gerakan = 60 request.
- * 2. Unduhan berjalan sekali, daftar di layar terisi bertahap, dan progres disimpan di HP.
- * 3. Kalau terputus (internet mati / server error), "Coba lagi" melanjutkan dari halaman terakhir.
- * 4. Setelah lengkap, app selalu memakai cache dan tidak memanggil server lagi.
- * 5. Selama belum ada data, tampil 10 gerakan contoh (DummyExerciseRepository).
- *
- * Syarat pemakaian ExerciseDB gratis: non-komersial dan wajib mencantumkan kredit ke AscendAPI.
- */
 object ExerciseRepository {
-
     private const val BASE_URL = "https://oss.exercisedb.dev/api/v1/exercises"
-    private const val PAGE_SIZE = 25 // batas maksimum dari server
+    private const val PAGE_SIZE = 25
     private const val MAX_PAGES = 100
     private const val PAGE_DELAY_MS = 250L
     private const val SAVE_EVERY_PAGES = 5
@@ -64,7 +51,7 @@ object ExerciseRepository {
         started = true
         val dir = context.applicationContext.filesDir
         cacheFile = File(dir, CACHE_FILE_NAME)
-        // Cache versi lama bisa tidak lengkap, jadi dibuang saja.
+
         File(dir, LEGACY_CACHE_FILE_NAME).delete()
         load()
     }
@@ -79,11 +66,6 @@ object ExerciseRepository {
 
     fun getById(id: String): Exercise? = _exercises.value.firstOrNull { it.id == id }
 
-    /**
-     * Mencari gerakan untuk item jadwal: pakai [exerciseId] kalau ada, kalau tidak
-     * cocokkan lewat nama (sama persis dulu, lalu semua kata nama ada di nama gerakan;
-     * kalau banyak yang cocok, ambil nama terpendek). Null = tidak ketemu.
-     */
     fun resolve(exerciseId: String?, name: String): Exercise? {
         val list = _exercises.value
         if (exerciseId != null) {
@@ -121,19 +103,15 @@ object ExerciseRepository {
                 download(items, cache?.nextCursor)
                 _loadState.value = ExerciseLoadState.READY
             } catch (e: Exception) {
-                // Data yang sudah terunduh tetap dipakai; sisanya bisa dilanjutkan lewat "Coba lagi".
                 _loadState.value = ExerciseLoadState.FAILED
             }
         }
     }
 
-    // ---------- Unduh ----------
-
     private suspend fun download(items: JSONArray, startCursor: String?) {
         var cursor: String? = startCursor
         var pages = 0
-        // Hasil parsing disimpan terus, jadi tiap halaman baru cukup di-parse sekali
-        // dan daftar di layar bisa diperbarui setiap halaman tanpa memproses ulang semuanya.
+
         val parsed = ArrayList<Exercise>(parseItems(items))
 
         try {
@@ -155,7 +133,6 @@ object ExerciseRepository {
                 pages++
                 _progress.value = DownloadProgress(items.length(), total)
 
-                // Tampilkan tiap halaman begitu selesai: daftar sudah bisa dipakai sejak 25 gerakan pertama.
                 if (parsed.isNotEmpty()) _exercises.value = parsed.toList()
                 if (cursor == null || pages % SAVE_EVERY_PAGES == 0) {
                     writeCache(items, complete = cursor == null, nextCursor = cursor)
@@ -166,7 +143,6 @@ object ExerciseRepository {
                 delay(PAGE_DELAY_MS)
             }
         } catch (e: Exception) {
-            // Simpan progres supaya "Coba lagi" bisa melanjutkan, bukan mengulang dari awal.
             if (items.length() > 0) {
                 publish(items)
                 writeCache(items, complete = false, nextCursor = cursor)
@@ -187,7 +163,7 @@ object ExerciseRepository {
                 return httpGet(url)
             } catch (e: IOException) {
                 lastError = e
-                // 429 = terlalu banyak request, tunggu lebih lama.
+
                 val wait = if (e.message?.contains("429") == true) 4_000L else 1_500L
                 delay(wait * (attempt + 1))
             }
@@ -211,8 +187,6 @@ object ExerciseRepository {
         }
     }
 
-    // ---------- Cache ----------
-
     private class CacheData(
         val items: JSONArray,
         val complete: Boolean,
@@ -230,7 +204,7 @@ object ExerciseRepository {
                 nextCursor = json.optString("nextCursor").takeIf { it.isNotEmpty() && it != "null" },
             )
         } catch (e: Exception) {
-            file.delete() // cache rusak -> unduh ulang
+            file.delete()
             null
         }
     }
@@ -242,7 +216,7 @@ object ExerciseRepository {
             .put("nextCursor", nextCursor ?: "")
             .put("items", items)
             .toString()
-        // Tulis ke file sementara dulu supaya cache tidak rusak kalau proses terputus.
+
         val temp = File(file.parentFile, "$CACHE_FILE_NAME.tmp")
         temp.writeText(text)
         if (!temp.renameTo(file)) {
@@ -250,8 +224,6 @@ object ExerciseRepository {
             temp.delete()
         }
     }
-
-    // ---------- Parsing ----------
 
     private fun publish(items: JSONArray) {
         val parsed = parseItems(items)
@@ -299,7 +271,7 @@ object ExerciseRepository {
         "upper arms", "lower arms" -> MuscleGroup.LENGAN
         "upper legs", "lower legs" -> MuscleGroup.KAKI
         "waist" -> MuscleGroup.PERUT
-        else -> MuscleGroup.LAINNYA // neck, cardio, dll.
+        else -> MuscleGroup.LAINNYA
     }
 
     private fun JSONArray?.toStringList(): List<String> {

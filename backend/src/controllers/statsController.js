@@ -1,0 +1,85 @@
+const workoutModel = require('../models/workoutModel');
+const pointModel = require('../models/pointModel');
+const { HttpError } = require('../utils/httpError');
+const dates = require('../utils/dates');
+const streak = require('../domain/streak');
+const points = require('../domain/points');
+const progress = require('../domain/progress');
+const { getScheduledDays } = require('../services/userData');
+const { toWorkout, toPointEntry } = require('../views/workoutView');
+
+async function progressStats(req, res) {
+  const weeks = Math.min(52, Math.max(1, Number.parseInt(req.query.weeks, 10) || 12));
+  const today = dates.today();
+  const windowStart = dates.addDays(dates.mondayOf(today), -7 * (weeks - 1));
+  const workouts = await workoutModel.listSince(req.user.id, windowStart);
+
+  res.json({
+    weeks,
+    summary: progress.summary(workouts, weeks),
+    weekly: progress.weeklyProgress(workouts, weeks, today),
+    recent: workouts.slice(0, 10).map(toWorkout),
+  });
+}
+
+async function streakStats(req, res) {
+  const today = dates.today();
+  const [workouts, scheduledDays] = await Promise.all([
+    workoutModel.listDates(req.user.id),
+    getScheduledDays(req.user.id),
+  ]);
+  const completed = streak.completedDates(workouts);
+  res.json({
+    ...streak.streakInfo(workouts, scheduledDays, today),
+    week: streak.statusesForWeek(completed, scheduledDays, today),
+  });
+}
+
+async function pointStats(req, res) {
+  const limit = Math.min(1000, Math.max(1, Number.parseInt(req.query.limit, 10) || 50));
+  const [totalPoints, entries] = await Promise.all([
+    pointModel.total(req.user.id),
+    pointModel.list(req.user.id, limit),
+  ]);
+  res.json({
+    totalPoints,
+    level: points.levelInfo(totalPoints),
+    entries: entries.map(toPointEntry),
+    rules: points.POINTS,
+  });
+}
+
+async function calendar(req, res) {
+  const today = dates.today();
+  const month = typeof req.query.month === 'string' ? req.query.month : today.slice(0, 7);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    throw new HttpError(400, 'month harus berformat YYYY-MM.');
+  }
+
+  const [workouts, scheduledDays] = await Promise.all([
+    workoutModel.listAll(req.user.id),
+    getScheduledDays(req.user.id),
+  ]);
+  const completed = streak.completedDates(workouts);
+
+  const [year, monthNumber] = month.split('-').map(Number);
+  const days = [];
+  for (let day = 1; day <= dates.daysInMonth(year, monthNumber); day++) {
+    const date = `${month}-${String(day).padStart(2, '0')}`;
+    days.push({
+      date,
+      status: streak.statusFor(date, completed, scheduledDays, today),
+      workouts: workouts
+        .filter((w) => w.date === date)
+        .map((w) => ({ id: w.id, name: w.name, durationMinutes: w.durationMinutes })),
+    });
+  }
+
+  res.json({
+    month,
+    days,
+    summary: streak.monthCompliance(workouts, scheduledDays, month, today),
+  });
+}
+
+module.exports = { progressStats, streakStats, pointStats, calendar };

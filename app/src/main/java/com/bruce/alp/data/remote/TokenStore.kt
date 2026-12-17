@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 
 /** Menyimpan token login (JWT) dari backend supaya tetap ada setelah aplikasi ditutup. */
 object TokenStore {
-
     private const val PREFS = "auth"
     private const val KEY_TOKEN = "token"
 

@@ -6,7 +6,6 @@ const points = require('../src/domain/points');
 const progress = require('../src/domain/progress');
 const v = require('../src/utils/validate');
 
-// 2026-12-14 adalah hari Senin.
 const MON_WED_FRI = new Set(['MONDAY', 'WEDNESDAY', 'FRIDAY']);
 
 test('dates: hari dalam minggu dan awal minggu', () => {
@@ -18,12 +17,12 @@ test('dates: hari dalam minggu dan awal minggu', () => {
 });
 
 test('streak: hari istirahat tidak memutus streak', () => {
-  const completed = new Set(['2026-12-09', '2026-12-11', '2026-12-14']); // Rab, Jum, Sen
+  const completed = new Set(['2026-12-09', '2026-12-11', '2026-12-14']);
   assert.equal(streak.currentStreak(completed, MON_WED_FRI, '2026-12-14'), 3);
 });
 
 test('streak: satu hari terjadwal terlewat memutus streak', () => {
-  const completed = new Set(['2026-12-09', '2026-12-14']); // Jum 11 terlewat
+  const completed = new Set(['2026-12-09', '2026-12-14']);
   assert.equal(streak.currentStreak(completed, MON_WED_FRI, '2026-12-14'), 1);
 });
 
@@ -38,14 +37,14 @@ test('streak: tanpa hari terjadwal hasilnya 0', () => {
 
 test('streak: longest streak', () => {
   const completed = new Set(['2026-11-30', '2026-12-02', '2026-12-04', '2026-12-09', '2026-12-11']);
-  // Sen 30/11, Rab 2, Jum 4 -> 3; Sen 7 terlewat; Rab 9, Jum 11 -> 2.
+
   assert.equal(streak.longestStreak(completed, MON_WED_FRI, '2026-12-14'), 3);
 });
 
 test('streak: kepatuhan bulanan tidak menghitung hari ini yang belum selesai', () => {
   const workouts = [{ date: '2026-12-02' }, { date: '2026-12-04' }];
   const result = streak.monthCompliance(workouts, MON_WED_FRI, '2026-12', '2026-12-07');
-  // Terjadwal sebelum 7 Des: Sen... 2 (Rab), 4 (Jum) -> keduanya selesai.
+
   assert.equal(result.completedSessions, 2);
   assert.equal(result.missedSessions, 0);
   assert.equal(result.compliance, 1);
@@ -54,10 +53,10 @@ test('streak: kepatuhan bulanan tidak menghitung hari ini yang belum selesai', (
 test('streak: status minggu berjalan', () => {
   const week = streak.statusesForWeek(new Set(['2026-12-14']), MON_WED_FRI, '2026-12-16');
   assert.equal(week.length, 7);
-  assert.equal(week[0].status, 'COMPLETED'); // Sen
-  assert.equal(week[1].status, 'REST'); // Sel
-  assert.equal(week[2].status, 'SCHEDULED'); // Rab (hari ini, belum selesai)
-  assert.equal(week[4].status, 'SCHEDULED'); // Jum
+  assert.equal(week[0].status, 'COMPLETED');
+  assert.equal(week[1].status, 'REST');
+  assert.equal(week[2].status, 'SCHEDULED');
+  assert.equal(week[4].status, 'SCHEDULED');
 });
 
 test('points: level dan progres', () => {
@@ -74,8 +73,8 @@ test('points: level dan progres', () => {
 test('points: bonus streak', () => {
   assert.deepEqual(points.streakBonuses(6), []);
   assert.equal(points.streakBonuses(7)[0].reason, 'STREAK_BONUS_7');
-  assert.deepEqual(points.streakBonuses(30).map((b) => b.reason), ['MILESTONE_30']); // 30 bukan kelipatan 7
-  assert.equal(points.streakBonuses(210).length, 2); // kelipatan 7 dan 30
+  assert.deepEqual(points.streakBonuses(30).map((b) => b.reason), ['MILESTONE_30']);
+  assert.equal(points.streakBonuses(210).length, 2);
 });
 
 test('progress: ringkasan dan agregasi mingguan', () => {

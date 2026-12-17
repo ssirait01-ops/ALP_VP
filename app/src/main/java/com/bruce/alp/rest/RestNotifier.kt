@@ -13,7 +13,6 @@ import com.bruce.alp.reminder.ReminderNotifier
 
 /** Notifikasi "istirahat selesai". Channel dibuat saat dibutuhkan (aman dipanggil berulang). */
 object RestNotifier {
-
     private const val CHANNEL_ID = "rest_timer"
     private const val NOTIFICATION_ID = 7001
 
@@ -42,7 +41,6 @@ object RestNotifier {
         try {
             NotificationManagerCompat.from(app).notify(NOTIFICATION_ID, notification)
         } catch (_: SecurityException) {
-            // Izin dicabut tepat sebelum notifikasi dikirim.
         }
     }
 

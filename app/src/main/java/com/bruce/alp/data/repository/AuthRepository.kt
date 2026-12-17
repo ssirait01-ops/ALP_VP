@@ -12,13 +12,12 @@ import org.json.JSONObject
 
 /** Login dan register ke backend (POST /api/auth/login dan /api/auth/register). */
 object AuthRepository {
-
     suspend fun login(email: String, password: String): UserProfile {
         authenticate(
             "auth/login",
             JSONObject().put("email", email.trim()).put("password", password),
         )
-        // Jadwal, riwayat, poin, dan profil terbaru ditarik dari server.
+
         RemoteSync.onLoggedIn()
         return DummyUserRepository.currentUser.value
     }
@@ -31,7 +30,7 @@ object AuthRepository {
                 .put("username", username.trim())
                 .put("password", password),
         )
-        // Akun baru mulai kosong: jadwal contoh bawaan HP tidak ikut terbawa.
+
         ScheduleRepository.replaceAll(emptyList())
         DummyProgressRepository.replaceAll(emptyList(), emptyList())
         return profile
@@ -39,7 +38,7 @@ object AuthRepository {
 
     fun logout() {
         TokenStore.clear()
-        // Data akun ini dibersihkan dari HP supaya akun berikutnya tidak mewarisinya.
+
         ScheduleRepository.replaceAll(emptyList())
         DummyProgressRepository.replaceAll(emptyList(), emptyList())
     }
@@ -50,7 +49,7 @@ object AuthRepository {
         try {
             TokenStore.save(json.getString("token"))
             val profile = parseUser(json.getJSONObject("user"))
-            // Layar profil membaca DummyUserRepository, jadi diisi dengan user asli dari server.
+
             DummyUserRepository.signIn(profile)
             return profile
         } catch (e: JSONException) {

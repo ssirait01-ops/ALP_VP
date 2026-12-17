@@ -24,7 +24,6 @@ data class ExerciseListUiState(
 )
 
 class ExerciseListViewModel : ViewModel() {
-
     private var allExercises: List<Exercise> = ExerciseRepository.getAll()
 
     private val _uiState = MutableStateFlow(
@@ -36,7 +35,6 @@ class ExerciseListViewModel : ViewModel() {
     val uiState: StateFlow<ExerciseListUiState> = _uiState.asStateFlow()
 
     init {
-        // Daftar gerakan bisa berubah setelah unduhan selesai, jadi dipantau terus.
         viewModelScope.launch {
             ExerciseRepository.exercises.collect { list ->
                 allExercises = list

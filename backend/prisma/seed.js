@@ -1,5 +1,3 @@
-// Mengisi data demo: npm run seed
-// Login demo: demo@alp.test / password123
 const bcrypt = require('bcryptjs');
 const prisma = require('../src/db');
 

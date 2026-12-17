@@ -26,8 +26,6 @@ data class MonthCompliance(
  * backend/domain layer.
  */
 object StreakCalculator {
-
-    // Batas aman agar perhitungan tidak berputar tanpa henti bila data kosong.
     private const val MAX_LOOKBACK_DAYS = 3650L
 
     fun completedDates(workouts: List<CompletedWorkout>): Set<LocalDate> =
@@ -120,8 +118,6 @@ object StreakCalculator {
         val completed = completedDates(workouts)
         val completedSessions = workouts.count { YearMonth.from(it.date) == month }
 
-        // Tanggal terjadwal yang sudah lewat, plus hari ini bila sudah selesai.
-        // Hari ini yang belum dikerjakan tidak dihitung sebagai bolos.
         val scheduledDates = (1..month.lengthOfMonth())
             .map { month.atDay(it) }
             .filter { isScheduled(it, scheduledDays) }

@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">ALP</string>
-    <!--  Brand & umum  -->
+
     <string name="brand_name">ALP</string>
     <string name="brand_tagline">KOMUNITAS GYM</string>
     <string name="cd_back">Kembali</string>
@@ -8,7 +8,7 @@
     <string name="cd_show_password">Tampilkan password</string>
     <string name="cd_hide_password">Sembunyikan password</string>
     <string name="demo_note">Mode demo — data hanya tersimpan sementara di perangkat.</string>
-    <!--  Login  -->
+
     <string name="login_title">Bangun versi terkuat dari dirimu.</string>
     <string name="login_subtitle">Masuk untuk mengelola profil dan perjalanan latihanmu.</string>
     <string name="label_email">Email</string>
@@ -18,7 +18,7 @@
     <string name="action_login">Masuk</string>
     <string name="login_no_account">Belum punya akun?</string>
     <string name="action_register_link">Daftar</string>
-    <!--  Register  -->
+
     <string name="register_title">Buat akun barumu.</string>
     <string name="register_subtitle">Mulai bangun kebiasaan latihan yang konsisten hari ini.</string>
     <string name="label_username">Username</string>
@@ -28,7 +28,7 @@
     <string name="action_register">Daftar</string>
     <string name="register_have_account">Sudah punya akun?</string>
     <string name="action_login_link">Masuk</string>
-    <!--  Error validasi  -->
+
     <string name="error_email_required">Email wajib diisi.</string>
     <string name="error_email_invalid">Format email tidak valid.</string>
     <string name="error_password_required">Password wajib diisi.</string>
@@ -36,7 +36,7 @@
     <string name="error_username_required">Username wajib diisi.</string>
     <string name="error_confirm_required">Konfirmasi password wajib diisi.</string>
     <string name="error_confirm_mismatch">Konfirmasi password tidak sama.</string>
-    <!--  Profil  -->
+
     <string name="profile_title">Profil Saya</string>
     <string name="profile_subtitle">Kelola profil dan perjalanan latihanmu.</string>
     <string name="other_profile_title">Profil Pengguna</string>
@@ -59,7 +59,7 @@
     <string name="action_unfollow">Berhenti Mengikuti</string>
     <string name="empty_posts">Belum ada postingan</string>
     <string name="empty_posts_hint">Postingan latihanmu akan muncul di sini.</string>
-    <!--  Edit profil  -->
+
     <string name="edit_profile_title">Edit Profil</string>
     <string name="action_change_photo">Ganti Foto</string>
     <string name="photo_picker_soon">Pemilih foto akan tersedia di versi berikutnya.</string>
@@ -71,14 +71,14 @@
     <string name="label_favorite_gym">Gym favorit</string>
     <string name="placeholder_favorite_gym">mis. FitPlus Gym — Jakarta</string>
     <string name="action_save">Simpan</string>
-    <!--  Pilihan dropdown  -->
+
     <string name="goal_bulking">Bulking</string>
     <string name="goal_cutting">Cutting</string>
     <string name="goal_maintain">Maintain</string>
     <string name="level_beginner">Beginner</string>
     <string name="level_intermediate">Intermediate</string>
     <string name="level_advanced">Advanced</string>
-    <!--  Schedule & Reminders  -->
+
     <string name="schedule_title">Jadwal Latihan</string>
     <string name="schedule_subtitle">Atur jadwal latihan dan pengingatmu.</string>
     <string name="schedule_empty">Belum ada jadwal latihan</string>
@@ -123,7 +123,7 @@
     <string name="style_lucu">Lucu &amp; Semangat</string>
     <string name="error_schedule_name">Nama jadwal wajib diisi.</string>
     <string name="error_schedule_days">Pilih minimal satu hari.</string>
-    <!--  Pengingat tepat waktu & uji notifikasi  -->
+
     <string name="reminder_start_toggle">Pengingat Tepat Waktu</string>
     <string name="reminder_start_desc">Bunyikan notifikasi tepat saat jam latihan tiba.</string>
     <string name="reminder_start_title">Waktunya Latihan!</string>
@@ -134,7 +134,6 @@
     <string name="permission_notification_off">Notifikasi belum diizinkan. Aktifkan dulu di pengaturan.</string>
     <string name="error_schedule_time">Jam mulai tidak valid. Gunakan format 24 jam, mis. 18:00.</string>
 
-    <!-- Format tanggal -->
     <string name="date_label_format">%1$d %2$s %3$d</string>
     <string name="date_short_format">%1$d/%2$d</string>
     <string-array name="calendar_month_names">
@@ -161,7 +160,6 @@
         <item>Min</item>
     </string-array>
 
-    <!-- Beranda -->
     <string name="home_title">Beranda</string>
     <string name="home_greeting">Halo, %1$s</string>
     <string name="home_subtitle">Pantau progres, jadwal, dan konsistensimu di satu tempat.</string>
@@ -180,7 +178,6 @@
     <string name="home_stat_points">Poin</string>
     <string name="cd_open_feature">Buka %1$s</string>
 
-    <!-- Progres -->
     <string name="progress_title">Progres</string>
     <string name="progress_range_4">4 minggu</string>
     <string name="progress_range_8">8 minggu</string>
@@ -205,7 +202,6 @@
     <string name="progress_points_earned">+%1$d poin</string>
     <string name="progress_volume_short">%1$s kg</string>
 
-    <!-- Kalender -->
     <string name="calendar_title">Kalender</string>
     <string name="calendar_prev_month">Bulan sebelumnya</string>
     <string name="calendar_next_month">Bulan berikutnya</string>
@@ -229,7 +225,6 @@
     <string name="calendar_status_missed">Terlewat</string>
     <string name="calendar_session_duration">%1$d menit</string>
 
-    <!-- Poin & Streak -->
     <string name="points_title">Poin &amp; Streak</string>
     <string name="points_streak_label">Streak saat ini</string>
     <string name="points_streak_days">%1$d hari</string>

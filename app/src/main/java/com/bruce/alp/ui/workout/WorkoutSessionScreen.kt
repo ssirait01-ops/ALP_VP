@@ -72,7 +72,6 @@ fun WorkoutSessionScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Gerakan yang tutorialnya sedang dibuka; sesi dan timernya tetap berjalan di belakang.
     var guide by remember { mutableStateOf<Exercise?>(null) }
 
     Scaffold(
@@ -121,7 +120,6 @@ fun WorkoutSessionScreen(
                 )
             }
 
-            // Pop up istirahat: muncul di atas tombol Selesai setelah satu set dicentang.
             state.rest?.let { rest ->
                 RestPopup(
                     rest = rest,

@@ -26,7 +26,6 @@ import kotlin.coroutines.resumeWithException
  * Pertama kali dipakai, ML Kit mengunduh model bahasa sekali (sekitar 30 MB, perlu internet).
  */
 object StepTranslator {
-
     private val options = TranslatorOptions.Builder()
         .setSourceLanguage(TranslateLanguage.ENGLISH)
         .setTargetLanguage(TranslateLanguage.INDONESIAN)
@@ -36,7 +35,6 @@ object StepTranslator {
     private val mutex = Mutex()
     private var cache: JSONObject? = null
 
-    /** Mengembalikan langkah berbahasa Indonesia, atau null kalau gagal (mis. tanpa internet pertama kali). */
     suspend fun translate(context: Context, exerciseId: String, steps: List<String>): List<String>? =
         withContext(Dispatchers.IO) {
             if (steps.isEmpty()) return@withContext steps

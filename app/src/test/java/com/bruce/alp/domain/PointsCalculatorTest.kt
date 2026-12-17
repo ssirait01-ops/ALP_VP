@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PointsCalculatorTest {
-
     @Test
     fun startsAtPemula() {
         val info = PointsCalculator.levelInfo(0)

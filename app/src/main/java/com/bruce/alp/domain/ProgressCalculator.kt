@@ -20,7 +20,6 @@ data class ProgressSummary(
 
 /** Agregasi mingguan murni untuk grafik Progres. */
 object ProgressCalculator {
-
     fun weeklyProgress(
         workouts: List<CompletedWorkout>,
         weeks: Int,

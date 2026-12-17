@@ -30,7 +30,6 @@ data class ProgressUiState(
 }
 
 class ProgressViewModel : ViewModel() {
-
     private val selectedRange = MutableStateFlow(ProgressRange.EIGHT_WEEKS)
 
     val uiState: StateFlow<ProgressUiState> = combine(

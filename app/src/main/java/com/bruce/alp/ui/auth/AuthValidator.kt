@@ -8,7 +8,6 @@ import com.bruce.alp.R
  * kalau valid. Dipakai oleh ViewModel supaya layar tetap bebas logika.
  */
 object AuthValidator {
-
     private val emailPattern = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
 
     @StringRes

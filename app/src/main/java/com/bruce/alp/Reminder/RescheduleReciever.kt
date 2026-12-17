@@ -7,7 +7,6 @@ import android.content.Intent
 
 /** Alarm hilang saat restart dan bergeser saat jam diubah, jadi dipasang ulang. */
 class RescheduleReceiver : BroadcastReceiver() {
-
     override fun onReceive(context: Context, intent: Intent) {
         val handled = setOf(
             Intent.ACTION_BOOT_COMPLETED,

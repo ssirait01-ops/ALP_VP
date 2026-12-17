@@ -172,7 +172,6 @@ fun ProfileScreen(
         }
 
         item {
-            // Sementara, sampai ada bottom navigation.
             SecondaryButton(
                 text = stringResource(R.string.schedule_title),
                 onClick = onOpenSchedule,

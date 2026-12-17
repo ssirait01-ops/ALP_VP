@@ -11,7 +11,6 @@ import android.os.Build
  * karena timer aplikasi ikut mati saat aplikasi ditutup, sedangkan alarm sistem tetap berbunyi.
  */
 object RestAlarm {
-
     private const val REQUEST_CODE = 7001
     private const val ACTION = "com.bruce.alp.REST_FINISHED"
 
@@ -26,11 +25,9 @@ object RestAlarm {
             if (canExact) {
                 alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
             } else {
-                // Tanpa izin alarm presisi, sistem boleh menunda notifikasi beberapa menit.
                 alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
             }
         } catch (_: SecurityException) {
-            // Izin alarm presisi dicabut tepat saat dipasang.
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
         }
     }

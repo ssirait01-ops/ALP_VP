@@ -26,7 +26,6 @@ data class DashboardUiState(
 )
 
 class DashboardViewModel : ViewModel() {
-
     private val today = LocalDate.now()
 
     val uiState: StateFlow<DashboardUiState> = combine(

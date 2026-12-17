@@ -70,7 +70,6 @@ fun AppNavGraph(
                 )
             }
 
-            // --- Tab navbar bawah ---
             composable(Routes.HOME) {
                 DashboardRoute(
                     onOpenProgress = { navController.navigate(Routes.PROGRESS) },
@@ -130,7 +129,6 @@ fun AppNavGraph(
                 )
             }
 
-            // --- Progres, kalender, poin & streak ---
             composable(Routes.PROGRESS) {
                 ProgressRoute(onBack = { navController.popBackStack() })
             }
@@ -143,7 +141,6 @@ fun AppNavGraph(
                 PointsStreakRoute(onBack = { navController.popBackStack() })
             }
 
-            // --- Schedule forms & settings ---
             composable(Routes.SCHEDULE_ADD) {
                 ScheduleFormRoute(onBack = { navController.popBackStack() })
             }
@@ -180,7 +177,6 @@ fun AppNavGraph(
                 ReminderSettingsRoute(onBack = { navController.popBackStack() })
             }
 
-            // --- Panduan gerakan dan sesi latihan ---
             composable(
                 route = Routes.EXERCISE_DETAIL,
                 arguments = listOf(
@@ -208,7 +204,6 @@ fun AppNavGraph(
                 )
             }
 
-            // --- Profil Edit & Other User ---
             composable(Routes.EDIT_PROFILE) {
                 EditProfileRoute(
                     onBack = { navController.popBackStack() },

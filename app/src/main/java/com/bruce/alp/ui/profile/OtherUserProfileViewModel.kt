@@ -24,7 +24,6 @@ data class OtherUserProfileUiState(
 class OtherUserProfileViewModel(
     private val username: String,
 ) : ViewModel() {
-
     val uiState: StateFlow<OtherUserProfileUiState> = DummyUserRepository.users
         .map { users -> OtherUserProfileUiState(user = users[username]) }
         .stateIn(

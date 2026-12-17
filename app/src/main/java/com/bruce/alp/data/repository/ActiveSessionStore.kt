@@ -18,13 +18,11 @@ data class SavedSession(
 )
 
 object ActiveSessionStore {
-
     const val DEMO_KEY = "demo"
 
     private const val PREFS = "active_session"
     private const val KEY_SESSION = "session"
 
-    // Sesi yang lebih tua dari ini dianggap ditinggalkan dan tidak dilanjutkan.
     private const val MAX_AGE_MS = 6L * 60L * 60L * 1000L
 
     fun save(context: Context, session: SavedSession) {

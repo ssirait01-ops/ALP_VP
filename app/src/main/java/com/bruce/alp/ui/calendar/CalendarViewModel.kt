@@ -42,7 +42,6 @@ data class CalendarUiState(
 )
 
 class CalendarViewModel : ViewModel() {
-
     private val today = LocalDate.now()
     private val displayedMonth = MutableStateFlow(YearMonth.from(today))
     private val selectedDate = MutableStateFlow<LocalDate?>(null)
